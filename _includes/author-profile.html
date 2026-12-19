@@ -17,7 +17,18 @@
   <div class="author__content">
     <h3 class="author__name">{% if page.lang == "zh" %}颜显权{% else %}{{ author.name }}{% endif %}</h3>
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
-    {% if author.bio %}<p class="author__bio">{% if page.lang == "zh" %}新加坡国立大学博士研究生{% else %}{{ author.bio }}{% endif %}</p>{% endif %}
+    {% if author.bio %}
+      <p class="author__bio">
+        {% if page.lang == "zh" %}{{ author.bio_zh | default: author.bio }}{% else %}{{ author.bio }}{% endif %}
+        {% if author.interests %}
+          <span class="author__interests">
+            {% for area in author.interests %}
+              {{ area[page.lang] | default: area.en | escape }}{% unless forloop.last %}<br>{% endunless %}
+            {% endfor %}
+          </span>
+        {% endif %}
+      </p>
+    {% endif %}
   </div>
 
   <div class="author__urls-wrapper">

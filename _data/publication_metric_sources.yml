@@ -1,6 +1,13 @@
 # Verified 2026-09-30. These describe venues, not individual paper quality.
 verified_on: 2026-09-30
 iclr:
+  badges:
+    - label: "ICORE A* · 2026"
+      url: "https://portal.core.edu.au/conf-ranks/?search=ICLR"
+    - label: "Impact Factor* 56.04 · 2026"
+      url: "#conference-impact-note"
+    - label: "CCF A · 2026"
+      url: "https://www.ccf.org.cn/Academic_Evaluation/By_category/"
   ranking: 'ICORE A*'
   ranking_year: 2026
   ranking_source: 'https://portal.core.edu.au/conf-ranks/?search=ICLR'

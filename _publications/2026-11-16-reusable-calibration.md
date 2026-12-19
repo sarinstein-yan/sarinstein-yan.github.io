@@ -3,7 +3,7 @@ lang: en
 translation_url: /zh/publication/2026-11-16-reusable-calibration/
 title: "Restoring quantum neural network trainability through reusable calibration"
 collection: publications
-display_order: 7
+display_order: 13
 authorship_group: lead
 category: preprints
 permalink: /publication/2026-11-16-reusable-calibration

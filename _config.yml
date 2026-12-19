@@ -26,7 +26,17 @@ author:
   avatar           : "profile2026.jpg"
   name             : "Xianquan Yan"
   pronouns         : # example: "she/her"
-  bio              : "Ph.D. Candidate @ NUS<br>{Physics, CS} Dept<br>Condensed Matter Physics, AI for Physics, Quantum Information Science, and Complex Systems."
+  bio              : "Ph.D. Candidate @ NUS<br>{Physics, CS} Dept"
+  bio_zh           : "新加坡国立大学博士研究生<br>物理系、计算机科学系"
+  interests:
+    - en: AI + Physics
+      zh: 人工智能与物理
+    - en: Quantum Information Science
+      zh: 量子信息科学
+    - en: Topological Non-Hermitian Physics
+      zh: 拓扑非厄米物理
+    - en: Complex Systems and Nonlinear Dynamics
+      zh: 复杂系统与非线性动力学
   location         : "Singapore"
   employer         : "National University of Singapore"
   uri              : # URL

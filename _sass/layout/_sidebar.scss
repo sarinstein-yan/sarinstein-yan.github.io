@@ -135,7 +135,10 @@
 .sidebar .author__desktop {
   display: none;
   @media screen and (min-width: 1024px) {
-    display: block;
+    display: flex;
+    white-space: normal;
+    align-items: baseline;
+    gap: .3em;
   }
 }
 
@@ -155,6 +158,12 @@
     margin-top: 10px;
     margin-bottom: 20px;
   }
+}
+
+.author__interests {
+  display: block;
+  margin-top: .5em;
+  text-wrap: balance;
 }
 
 .author__urls-wrapper {
@@ -178,6 +187,7 @@
 
   button {
     margin-bottom: 0;
+    white-space: nowrap;
 
     @include breakpoint($large) {
       display: none;
