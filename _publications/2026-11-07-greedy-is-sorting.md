@@ -3,7 +3,7 @@ lang: en
 translation_url: /zh/publication/2026-11-07-greedy-is-sorting/
 title: "When Greedy Is Sorting: Exact and Certified Ideal Rankings for Novelty Metrics"
 collection: publications
-display_order: 11
+display_order: 10
 authorship_group: lead
 category: conferences
 permalink: /publication/2026-11-07-greedy-is-sorting

@@ -3,7 +3,7 @@ lang: en
 translation_url: /zh/publication/2026-11-07-close-and-sort/
 title: "Close and Sort: Exact Maximum-Likelihood Aggregation of Cyclic Rank-Two Preferences"
 collection: publications
-display_order: 10
+display_order: 9
 authorship_group: lead
 category: conferences
 permalink: /publication/2026-11-07-close-and-sort
