@@ -25,32 +25,30 @@
     group,
     papers: [...group.querySelectorAll('.pub-card')].map(card => ({
       card,
-      tags: [...card.querySelectorAll('[data-topic]')],
+      topics: card.dataset.topics.split(' '),
       text: [...card.querySelectorAll('.pub-card__title, .pub-card__authors, .pub-card__venue, .pub-card__status')]
         .map(el => el.textContent).join(' ').toLowerCase()
     }))
   }))
   const empty = document.querySelector('#empty')
   const language = document.querySelector('.language')
-  const requested = new URLSearchParams(location.search).get('topics')?.split(',') || []
-  const selected = new Set(buttons.map(b => b.dataset.filter).filter(id => id && requested.includes(id)))
+  let selected = ''
 
   // Keep topic links shareable in either language. Search text stays local.
-  function withTopics(href){
+  function withTopic(href){
     const url = new URL(href)
-    if (selected.size) url.searchParams.set('topics', [...selected].join(','))
+    if (selected) url.searchParams.set('topics', selected)
     else url.searchParams.delete('topics')
     return url.href
   }
 
   function filter(){
     const query = search.value.trim().toLowerCase()
-    const required = [...selected]
     let count = 0
     for(const {group, papers} of groups){
       let n=0
-      for(const {card, tags, text} of papers){
-        const matches = required.every(id => tags.some(tag => tag.dataset.topic === id))
+      for(const {card, topics, text} of papers){
+        const matches = !selected || topics.includes(selected)
         card.hidden = !matches || !text.includes(query)
         if(!card.hidden)n++
       }
@@ -63,29 +61,22 @@
     document.querySelector('#result-count').textContent=count
   }
 
-  function updateTopics(){
+  function selectTopic(topic){
+    selected = topic
     for(const button of buttons){
-      const id = button.dataset.filter
-      button.setAttribute('aria-pressed', String(id ? selected.has(id) : !selected.size))
+      button.setAttribute('aria-pressed', String(button.dataset.filter === selected))
     }
-    for(const tag of list.querySelectorAll('[data-topic]')){
-      tag.classList.toggle('matched', selected.has(tag.dataset.topic))
-    }
-    const url = withTopics(location.href)
+    const url = withTopic(location.href)
     if (url !== location.href) history.replaceState(history.state, '', url)
-    language.href = withTopics(language.href)
+    language.href = withTopic(language.href)
     filter()
   }
-  for(const button of buttons)button.onclick=()=>{
-    const id = button.dataset.filter
-    if(!id) selected.clear()
-    else if(selected.has(id)) selected.delete(id)
-    else selected.add(id)
-    updateTopics()
-  }
+  for(const button of buttons)button.onclick=()=>selectTopic(button.dataset.filter)
   search.oninput=filter
   // Back navigation can restore the search field after the script runs.
   window.addEventListener('pageshow', filter)
-  document.querySelector('#clear').onclick=()=>{search.value='';buttons[0].click();search.focus()}
-  updateTopics()
+  document.querySelector('#clear').onclick=()=>{search.value='';selectTopic('');search.focus()}
+  // Older links can contain a list. Open only the first recognized topic.
+  const requested = new URLSearchParams(location.search).get('topics')?.split(',') || []
+  selectTopic(requested.find(id => id && buttons.some(b => b.dataset.filter === id)) || '')
 })()

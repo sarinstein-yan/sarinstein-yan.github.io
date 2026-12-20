@@ -7,14 +7,13 @@ layout: folio
   <a href="{{ site.author.googlescholar }}">Google Scholar</a>
 </div>
 <div class="toolbar">
-  <div class="filters" role="group" aria-label="{% if zh %}研究方向{% else %}Topics{% endif %}" aria-describedby="topic-help">
+  <div class="filters" role="group" aria-label="{% if zh %}研究方向{% else %}Topic{% endif %}">
     <button type="button" data-filter="" aria-pressed="true">{% if zh %}全部{% else %}All{% endif %}</button>
     {% for topic in site.data.publication_topics -%}
     <button type="button" data-filter="{{ topic[0] }}" aria-pressed="false">{{ topic[1][lang] | escape }}</button>
     {% endfor -%}
   </div>
   <label class="search">{% include glyph.html name="search" %}<input type="search" id="find" aria-label="{% if zh %}查找论文{% else %}Find papers{% endif %}" placeholder="{% if zh %}题名、作者、期刊或会议…{% else %}Title, author, venue…{% endif %}"></label>
-  <p id="topic-help">{% if zh %}多选时，只显示同时符合所选方向的论文。{% else %}Papers must match all selected topics.{% endif %}</p>
 </div>
 <div id="empty" hidden>{% if zh %}没有匹配的论文。{% else %}No matching papers. {% endif %}<button type="button" id="clear">{% if zh %}清除筛选条件{% else %}Clear filters{% endif %}</button></div>
 {% include publication-list.html %}

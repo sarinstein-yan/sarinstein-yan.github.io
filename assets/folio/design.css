@@ -166,8 +166,7 @@ img,canvas,svg{display:block;max-width:100%}
 .page-heading,.toolbar,.next{justify-content:space-between}
 .page-heading{margin:76px 0 42px}
 .page-heading sup{font:500 1.45rem var(--sans);vertical-align:top;margin-left:12px;letter-spacing:0}
-.toolbar{border-block:1px solid var(--line);padding:18px 0;row-gap:10px}
-#topic-help{flex-basis:100%;font-size:.9rem;color:var(--muted)}
+.toolbar{border-block:1px solid var(--line);padding:20px 0}
 .filters{gap:4px}
 .filters button,.choices button{font-size:.95rem;border-radius:100px;padding:.52em 1em;font-weight:530}
 .filters [aria-pressed=true],.choices [aria-pressed=true]{background:var(--button);color:var(--button-text)}
@@ -194,12 +193,6 @@ img,canvas,svg{display:block;max-width:100%}
 .pub-card__status{color:var(--muted)}
 .pub-card__metrics{font-size:.81rem;color:var(--muted);gap:5px 13px;margin-top:8px}
 .pub-card__links{font-size:.96rem;margin-top:18px;font-weight:550}
-.pub-card__footer,.pub-topics{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
-.pub-card__footer{justify-content:space-between;margin-top:18px}
-.pub-card__footer .pub-card__links{margin:0}
-.pub-topics{list-style:none;margin:0;padding:0;font-size:.86rem;color:var(--muted);gap:2px 0}
-.pub-topics li+li::before{content:"·";margin-inline:8px;color:var(--muted)}
-.pub-topics .matched{color:var(--accent);font-weight:600}
 .pub-card__links .read{color:var(--accent);text-decoration-color:currentColor}
 .pub-card__media{margin-top:13px;gap:5px 13px}
 .resume{overflow-wrap:anywhere;max-width:940px;margin:0 auto 80px}
@@ -261,8 +254,6 @@ img,canvas,svg{display:block;max-width:100%}
  .pub-card{padding:24px 0}.pub-group{margin-top:30px}.pub-card h3{font-size:1.02rem}
  .search{width:100%;flex-basis:100%}
  .filters{gap:5px 1px}.filters button{font-size:.9rem;padding:8px 11px}
- #topic-help{order:1}
- .toolbar .search{order:2}
  .source .pub-card h3{font-size:1.52rem}.source .solid{font-size:.9rem;padding:13px 17px}
  .resume>h2{font-size:1.95rem}.resume>ul{font-size:1rem}.resume>ul>li ul{padding-left:12px}
 }
