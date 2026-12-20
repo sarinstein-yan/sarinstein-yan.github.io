@@ -2,7 +2,7 @@
 {% assign essay = site.data.stories[paper_key] %}
 {% assign reading = essay[lang] %}
 {% capture paper_link %}{% if zh %}{{ post.translation_url }}{% else %}{{ post.permalink }}{% endif %}{% endcapture %}
-<article class="pub-card" data-type="{{ essay.field }}">
+<article class="pub-card">
   <h3 class="pub-card__title">{% if include.detail %}{{ post.title | escape }}{% else %}<a href="{{ paper_link }}">{{ post.title | escape }}</a>{% endif %}</h3>
   <p class="pub-card__authors">{{ post.authors_display }}</p>
   {% if post.contribution %}<p class="pub-card__contribution"><em>[{% if page.lang == "zh" %}共同第一作者按姓氏字母顺序排列{% else %}{{ post.contribution | escape }}{% endif %}]</em></p>{% endif %}
@@ -22,6 +22,7 @@
     </div>
   {% endif %}
 
+  {%- if page.layout == 'library' %}<div class="pub-card__footer">{% endif %}
   <nav class="pub-card__links" aria-label="{% if zh %}论文资源{% else %}Resources for{% endif %} {{ post.title | escape }}">
     {% unless include.detail %}{% if reading %}<a class="read" href="{{ paper_link }}">{% if zh %}交互式导读{% else %}Interactive story{% endif %}</a>{% endif %}{% endunless %}
     {% if post.paperurl %}<a {% if include.detail %}class="solid"{% endif %} href="{{ post.paperurl }}">{% if zh %}阅读原文{% else %}Read paper{% endif %}</a>
@@ -30,5 +31,13 @@
     {% if post.dataseturl %}<a href="{{ post.dataseturl }}">{% if page.lang == "zh" %}数据集{% else %}Dataset{% endif %}</a>{% endif %}
     {% if post.bibtexurl %}<a href="/files/{{ paper_key }}.bib" download>BibTeX</a>{% endif %}
   </nav>
+  {%- if page.layout == 'library' %}
+    <ul class="pub-topics" aria-label="{% if zh %}研究方向{% else %}Topics{% endif %}">
+      {% for id in essay.topics -%}
+      <li data-topic="{{ id }}">{{ site.data.publication_topics[id][lang] | escape }}</li>
+      {% endfor -%}
+    </ul>
+  </div>
+  {%- endif %}
   {% include publication-media.html publication=post %}
 </article>
