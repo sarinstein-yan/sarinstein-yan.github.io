@@ -1,10 +1,12 @@
-import { width, height, gates, planet, clamp, trajectory } from './trajectory.js'
+import { width, height, gates, planet, clamp, trajectory, previewStep } from './trajectory.js'
+import { createBelt } from './belt.js'
 
 const zone = document.querySelector('.flight-zone')
 const launch = zone.querySelector('#launch')
 const restart = zone.querySelector('#restart')
 const canvas = launch.querySelector('canvas')
 const ctx = canvas.getContext('2d')
+const paintBelt = createBelt(canvas)
 const status = zone.querySelector('[role=status]')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const zh = document.documentElement.lang.startsWith('zh')
@@ -25,7 +27,11 @@ let level = 0, mode = 'idle', aim = { x: 0.65, y: 0.35 }
 let input = matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse'
 let path, previous, colors, scale, pointer, pointSize
 let visible = false, frame = 0, elapsed = 0, lastTime = 0
-const demo = trajectory(gates[0], 0.82, 0.505)
+let beltTime = 0, nextBelt = 0, needsDraw = false
+const demoAim = { x: 0.82, y: 0.505 }
+const demo = trajectory(gates[0], demoAim.x, demoAim.y)
+const idleView = { ...demoAim, end: Math.floor(demo.points.length * 0.74) }
+let view = idleView, transition
 const msPerStep = 3.4
 const busy = () => mode === 'flying' || mode === 'hit'
 
@@ -40,7 +46,8 @@ function readColors() {
   const color = name => style.getPropertyValue('--' + name).trim()
   const dark = document.documentElement.dataset.theme === 'dark'
   colors = { track: color('mark'), gate: color('ring'), ghost: color('muted'),
-    core: dark ? '#f3ffff' : color('accent'), glow: dark ? 1 : 0 }
+    core: dark ? '#f3ffff' : color('accent'), dark }
+  if (scale) paintBelt(beltTime / 1000, scale, dark)
   draw()
 }
 
@@ -51,6 +58,7 @@ function resize() {
   canvas.width = Math.round(width * scale)
   canvas.height = Math.round(height * scale)
   ctx.setTransform(scale, 0, 0, scale, 0, 0)
+  paintBelt(beltTime / 1000, scale, colors.dark)
   draw()
 }
 
@@ -68,7 +76,7 @@ function ring(gate, success) {
   ctx.strokeStyle = success ? colors.track : colors.gate
   ctx.lineWidth = 2.35 * pointSize
   ctx.shadowColor = ctx.strokeStyle
-  ctx.shadowBlur = 14 * scale * colors.glow
+  ctx.shadowBlur = colors.dark ? 14 * scale : 0
   ctx.beginPath()
   ctx.arc(0, 0, radius, 0, Math.PI * 2)
   for (let i = 0; i < 4; i++) {
@@ -78,7 +86,7 @@ function ring(gate, success) {
   }
   ctx.stroke()
   ctx.lineWidth = 1.25
-  if (colors.glow) ctx.stroke()
+  if (colors.dark) ctx.stroke()
   if (success && !reduced.matches && mode === 'hit') {
     ctx.globalAlpha = 1 - clamp(elapsed / 760)
     ctx.beginPath()
@@ -103,7 +111,7 @@ function trace(points, end, ghost = false) {
     ctx.setLineDash([5, 7])
   } else {
     ctx.shadowColor = colors.track
-    ctx.shadowBlur = 11 * scale * colors.glow
+    ctx.shadowBlur = colors.dark ? 11 * scale : 0
   }
   ctx.beginPath()
   for (let i = 0; i <= end; i++) ctx.lineTo(points[i].x, points[i].y)
@@ -123,17 +131,43 @@ function trace(points, end, ghost = false) {
   ctx.restore()
 }
 
-function draw() {
+function smooth(t) {
+  t = clamp(t)
+  return t * t * (3 - 2 * t)
+}
+
+// Blend launch parameters, so the guide is a real trajectory on every frame.
+function preview(now) {
+  const gate = gates[level]
+  let { x, y } = aim, end = gate.preview
+  if (transition) {
+    const { from, start } = transition
+    const entering = from.end > gate.preview
+    const t = reduced.matches ? 1 : clamp((now - start) / (entering ? 260 : 140))
+    // Pull the long demo back before steering through the grazing angle.
+    const mix = entering ? smooth((t - 0.3) / 0.7) : smooth(t)
+    x = from.x + (x - from.x) * mix
+    y = from.y + (y - from.y) * mix
+    end = from.end + (end - from.end) * smooth(entering ? t / 0.67 : t)
+    if (t === 1) transition = null
+  }
+  const { points } = trajectory(gate, x, y)
+  view = { x, y, end: previewStep(points, end) }
+  trace(points, view.end)
+}
+
+function draw(now = performance.now()) {
   if (!scale || !colors) return
   ctx.clearRect(0, 0, width, height)
   const success = mode === 'hit' || mode === 'won'
   if (previous) trace(previous, previous.length - 1, true)
   if (mode === 'idle') {
-    trace(demo.points, Math.floor(demo.points.length * 0.74))
+    trace(demo.points, idleView.end)
+  } else if (mode === 'aim') {
+    preview(now)
   } else {
     const points = path.points
     let end = points.length - 1
-    if (mode === 'aim') end = Math.min(Math.floor(end * 0.58), 190)
     if (mode === 'flying') end = Math.min(end, Math.floor(elapsed / msPerStep))
     trace(points, end)
   }
@@ -146,8 +180,20 @@ function schedule() {
 }
 function tick(now) {
   frame = 0
-  if (lastTime) elapsed += Math.min(50, now - lastTime)
+  const dt = lastTime ? Math.min(50, now - lastTime) : 0
   lastTime = now
+  // The decorative layer runs at 30 Hz. Input and flight keep the display rate.
+  if (!reduced.matches) {
+    beltTime += dt
+    if (beltTime + 0.5 >= nextBelt) {
+      paintBelt(beltTime / 1000, scale, colors.dark)
+      nextBelt += 1000 / 30
+    }
+    schedule()
+  }
+  if (!needsDraw && !busy() && !transition) return
+  needsDraw = false
+  elapsed += dt
   if (mode === 'flying' && (reduced.matches || elapsed >= (path.points.length - 1) * msPerStep)) {
     elapsed = 0
     if (path.result === 'hit') {
@@ -161,11 +207,10 @@ function tick(now) {
     level++
     previous = null
     mode = 'aim'
-    path = trajectory(gates[level], aim.x, aim.y)
     tell(input)
   }
-  draw()
-  if (busy()) schedule()
+  draw(now)
+  if (busy() || transition) schedule()
 }
 function pause() {
   cancelAnimationFrame(frame)
@@ -177,27 +222,37 @@ function visibility() {
 }
 
 function reset() {
-  pause()
   level = elapsed = 0
   mode = 'idle'
+  view = idleView
+  transition = null
   previous = null
   aim = { x: 0.65, y: 0.35 }
   tell(input)
   draw()
 }
 
-function aimAt(x, y) {
+function aimAt(x, y, hover = false) {
+  const target = { x: clamp(x), y: clamp(y) }
+  // Keep fine adjustments direct. A jump across a link or into the board
+  // from elsewhere should pick up from the last visible guide.
+  if (!hover || reduced.matches) transition = null
+  else if (mode === 'idle' || Math.hypot(target.x - aim.x, target.y - aim.y) > 0.16) {
+    transition = { from: view, start: performance.now() }
+  }
   if (mode === 'miss') previous = path.points
   if (!previous) tell(input)
   mode = 'aim'
-  aim = { x: clamp(x), y: clamp(y) }
-  path = trajectory(gates[level], aim.x, aim.y)
+  aim = target
+  needsDraw = true
   schedule()
 }
 
-function aimPointer(e) {
+function aimPointer(e, hover) {
+  // Blank space across the hero controls speed. The board spans the angle range.
+  const bounds = zone.getBoundingClientRect()
   const rect = launch.getBoundingClientRect()
-  aimAt(e.clientX / zone.clientWidth, (e.clientY - rect.top) / rect.height)
+  aimAt((e.clientX - bounds.left) / bounds.width, (e.clientY - rect.top) / rect.height, hover)
 }
 
 function launchable(e) {
@@ -207,10 +262,7 @@ function launchable(e) {
 zone.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse' || e.buttons || !launchable(e) || mode === 'won') return
   input = 'mouse'
-  aimPointer(e)
-})
-zone.addEventListener('pointerleave', () => {
-  if (!level && mode === 'aim' && !previous && input === 'mouse') reset()
+  aimPointer(e, true)
 })
 zone.addEventListener('pointerdown', e => {
   input = e.pointerType === 'mouse' ? 'mouse' : 'touch'
@@ -231,7 +283,8 @@ zone.addEventListener('click', e => {
   }
   if (mode === 'won') return reset()
   if (mode === 'miss') previous = path.points
-  if (mode === 'idle') path = trajectory(gates[level], aim.x, aim.y)
+  transition = null
+  path = trajectory(gates[level], aim.x, aim.y)
   mode = 'flying'
   elapsed = lastTime = 0
   tell('flying')
@@ -261,6 +314,7 @@ document.addEventListener('keydown', e => {
 })
 document.addEventListener('themechange', readColors)
 document.addEventListener('visibilitychange', visibility)
+reduced.addEventListener('change', visibility)
 new IntersectionObserver(([entry]) => {
   visible = entry.intersectionRatio >= 0.35
   zone.classList.toggle('ready', visible)

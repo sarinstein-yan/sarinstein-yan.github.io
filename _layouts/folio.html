@@ -2,7 +2,7 @@
 {% assign slug = page.permalink | split: '/' | last %}
 {% assign story = site.data.stories[slug][lang] %}
 <!doctype html>
-<html lang="{% if zh %}zh-Hans{% else %}en{% endif %}">
+<html lang="{% if zh %}zh-Hans{% else %}en{% endif %}" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,7 +12,7 @@
 {% if page.translation_url %}<link rel="alternate" hreflang="{% if zh %}en{% else %}zh{% endif %}" href="{{ page.translation_url | absolute_url }}">{% endif %}
 <link rel="icon" href="/assets/folio/knot.svg">
 <link rel="preload" href="/assets/folio/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<script>try { if(localStorage.getItem('folio-theme')==='dark')document.documentElement.dataset.theme='dark' } catch(e){}</script>
+<script>try { if(localStorage.getItem('folio-theme')==='light')document.documentElement.dataset.theme='light' } catch(e){}</script>
 <link rel="stylesheet" href="/assets/folio/design.css">
 <script defer src="/assets/folio/site.js"></script>
 </head>

@@ -64,14 +64,7 @@ layout: folio
     {% assign permalink = '/publication/' | append: key %}
     {% assign paper = site.publications | where: "permalink", permalink | first %}
     {% assign venue = paper.venue %}
-    {% if paper.review_venue %}
-      {% assign journal = paper.review_venue | split: ' (' | first %}
-      {% if zh %}
-        {% assign venue = '在审（' | append: journal | append: '）' %}
-      {% else %}
-        {% assign venue = 'Under review at ' | append: journal %}
-      {% endif %}
-    {% elsif paper.category == 'preprints' and venue contains 'arXiv' %}
+    {% if paper.category == 'preprints' and venue contains 'arXiv' %}
       {% assign year = paper.date | date: "%Y" %}
       {% assign venue = 'arXiv ' | append: year %}
     {% endif %}
@@ -79,8 +72,11 @@ layout: folio
       {% include selected-figure.html %}
       <div class="feature-meta">
         <span class="tag">{{ pick.topic[lang] | escape }}</span>
-        {%- if venue %}
-        <span class="feature-venue"{% if paper.review_venue %} title="{{ paper.review_venue | escape }}"{% else %} lang="en"{% endif %}>{{ venue | escape }}</span>
+        {%- if paper.review_venue %}
+        {%- assign journal = paper.review_venue | split: ' (' | first %}
+        <span class="feature-venue review" title="{{ paper.review_venue | escape }}">{% if zh %}在审（{{ journal | escape }}）{% else %}<span>Under review at</span> {{ journal | escape }}{% endif %}</span>
+        {%- elsif venue %}
+        <span class="feature-venue" lang="en">{{ venue | escape }}</span>
         {%- endif %}
       </div>
       <h3 lang="en">{{ pick.name }}</h3>

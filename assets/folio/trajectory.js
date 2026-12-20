@@ -4,14 +4,20 @@ export const origin = { x: 64, y: 531 }
 export const width = 832, height = 600
 // Each successive flyby uses a slower launch window for a tighter turn.
 export const gates = [
-  { x: 735, y: 70,  radius: 23, speed: [0.82, 1.04], angle: [74, 53] },
-  { x: 760, y: 176, radius: 22, speed: [0.67, 0.80], angle: [84.5, 59.5] },
-  { x: 755, y: 300, radius: 20, speed: [0.55, 0.62], angle: [95, 73] }
+  { x: 735, y: 70,  radius: 23, speed: [0.82, 1.04], angle: [74, 53], preview: 172 },
+  { x: 760, y: 176, radius: 22, speed: [0.67, 0.80], angle: [84.5, 59.5], preview: 210 },
+  { x: 755, y: 300, radius: 20, speed: [0.55, 0.62], angle: [95, 73], preview: 260 }
 ]
 
 const dt = 2, mu = 130
 const lerp = ([a, b], t) => a + (b - a) * t
 export const clamp = t => Math.max(0, Math.min(1, t))
+
+// A grazing pass can be hundreds of steps longer than a collision. Preview
+// a fixed time into the flight, keeping the marker just shy of an impact.
+export function previewStep(points, horizon) {
+  return Math.min(Math.round(horizon), points.length - 10)
+}
 
 export function trajectory(gate, horizontal, vertical) {
   const angle = lerp(gate.angle, vertical) * Math.PI / 180
