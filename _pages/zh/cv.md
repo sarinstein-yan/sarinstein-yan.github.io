@@ -8,11 +8,11 @@ translation_url: /cv/
 ## 教育经历
 
 - **新加坡国立大学** · 2023–至今
-  - 博士在读，物理学 & 计算机科学；GPA：**5.00/5.00**
+  - 博士研究生，物理学与计算机科学；GPA：**5.00/5.00**
   - 导师：[Lee Ching Hua](https://www.physics.nus.edu.sg/faculty/lee-ching-hua/) 与 [Kenji Kawaguchi](https://ml.comp.nus.edu.sg/kawaguchi)
 - **四川大学** · 2019–2023
-  - 理学学士，物理学；GPA：**3.96/4.00**（排名 1/285）
-- **加利福尼亚大学伯克利分校** · 2022
+  - 理学学士，物理学；GPA：**3.96/4.00**（专业排名 1/285）
+- **加州大学伯克利分校** · 2022
   - 访问学生（BPIE），物理学；GPA：**4.00/4.00**
 - **牛津大学** · 2022
   - 暑期学校，物理学；成绩：**90/100**
@@ -24,10 +24,10 @@ translation_url: /cv/
 ## 工作与教学经历
 
 - **学生科研助理** · 劳伦斯伯克利国家实验室 · 2022
-  - 美国加利福尼亚州伯克利，混合办公。
+  - 美国加州伯克利，混合办公。
   - 导师：[Benjamin Nachman](https://nachmangroup.github.io/index.html)
 - **助教** · 新加坡国立大学 · 2024–2026
-  - 新加坡，现场教学。
+  - 新加坡，线下授课。
   - 课程：面向科学发现的机器学习实践（AIS5102）、凝聚态物理中的人工智能（AIS5204）、复杂系统分析与建模（PC5253）。
 
 ## 学术服务
@@ -38,12 +38,13 @@ translation_url: /cv/
 
 ## 开源代码与数据集
 
-- [**KnottedGraph**](https://github.com/HakanAkgn/KnottedGraph)：用于纽结图构建、可视化与分析的 Python 框架，支持可扩展的 Yamada 多项式计算。
+- [**MagicQ**](https://github.com/MagicQ-Project/MagicQ)：高效计算多体纯态和混合态的 quantum magic。
+- [**KnottedGraph**](https://github.com/HakanAkgn/KnottedGraph)：用于构建和分析纽结图、计算 Yamada 多项式的 Python 工具包。
 
-- [**poly2graph**](https://github.com/sarinstein-yan/poly2graph)：从特征多项式与 Bloch 哈密顿量自动构建哈密顿量谱图的 Python 软件包。
-- [**HSG-12M**](https://github.com/sarinstein-yan/HSG-12M)：基于 NetworkX 与 PyTorch Geometric 的 HSG-12M 空间多重图数据集下载、处理、子集提取与基准测试代码。
-- [**HSG-12M (Data)**](https://doi.org/10.7910/DVN/PYDSSQ)：发布于 Harvard Dataverse 的空间多重图数据集，提取自非厄米晶体的能谱。
-- [**ClusterAnalyzer**](https://github.com/HakanAkgn/ClusterAnalyzer)：用于分析二维元胞自动机团簇临界行为、自相似性与分形维数的 Python 库。
+- [**poly2graph**](https://github.com/sarinstein-yan/poly2graph)：从特征多项式或 Bloch 哈密顿量自动提取能谱图的 Python 工具包。
+- [**HSG-12M**](https://github.com/sarinstein-yan/HSG-12M)：基于 NetworkX 和 PyTorch Geometric，支持下载和处理空间多重图数据、提取子集及开展基准测试。
+- [**HSG-12M (Data)**](https://doi.org/10.7910/DVN/PYDSSQ)：从非厄米晶体能谱中提取的空间多重图数据集，托管于 Harvard Dataverse。
+- [**ClusterAnalyzer**](https://github.com/HakanAkgn/ClusterAnalyzer)：用于分析二维元胞自动机中团簇的临界行为、自相似性和分形维数的 Python 库。
 
 ## 荣誉与奖励
 

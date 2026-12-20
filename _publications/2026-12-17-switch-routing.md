@@ -10,7 +10,7 @@ permalink: /publication/2026-12-17-switch-routing
 date: 2026-12-17
 venue: "ICLR 2027"
 status: "Accepted"
-status_zh: "已接收"
+status_zh: "已录用"
 metrics_key: iclr
 paperurl: "https://openreview.net/forum?id=0lfpobWks4"
 bibtexurl: "/files/2026-12-17-switch-routing.bib"

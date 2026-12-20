@@ -1,0 +1,11 @@
+<section class="lab" data-lab="{{ include.model }}" aria-label="{{ include.prompt | escape }}" hidden>
+  <div class="visual"></div>
+  <div class="console">
+    <div class="tag">{% if zh %}动手试一试{% else %}Try it{% endif %}</div>
+    <h2>{{ include.prompt }}</h2>
+    <div class="controls"></div>
+    <p class="output" aria-live="polite" aria-atomic="true"></p>
+    <button class="reset" type="button">{% if zh %}重置{% else %}Reset{% endif %}</button>
+  </div>
+</section>
+<div class="labnote" hidden></div>

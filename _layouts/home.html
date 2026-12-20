@@ -6,13 +6,14 @@ layout: folio
   <div class="intro">
     <div class="eyebrow">{% if zh %}物理学与计算机科学{% else %}Physics &amp; Computer Science{% endif %}</div>
     <h1>{% if zh %}颜显权{% else %}Xianquan <i>Yan</i>{% endif %}<span>.</span></h1>
-    {% if zh %}<p>我是新加坡国立大学的博士研究生。我研究量子物质和人工智能中隐藏的结构，从晶体里打的结，到让神经网络上当的线索。</p>
+    {% if zh %}<p>我在<strong>新加坡国立大学</strong>攻读博士学位，研究量子物质与人工智能。我想知道，晶体的能带如何打成结，神经网络又为什么会被一句真话误导。</p>
     {% else %}<p>I’m a PhD candidate at the <strong>National University of Singapore</strong>. I study hidden structures in quantum matter and AI, from knots in crystals to clues that mislead neural networks.</p>{% endif %}
     <div class="contacts">
       <a class="solid" href="{{ home }}publications/">{% if zh %}探索研究{% else %}Explore research{% endif %}</a>
-      <a href="mailto:{{ site.author.email }}" aria-label="{% if zh %}邮箱{% else %}Email{% endif %}" title="{{ site.author.email }}">{% include glyph.html name="email" %}</a>
+      <a href="#contact" data-compose aria-label="{% if zh %}邮箱{% else %}Email{% endif %}" title="{% if zh %}发送邮件{% else %}Email{% endif %}">{% include glyph.html name="email" %}</a>
       <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar">{% include glyph.html name="scholar" %}</a>
       <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub">{% include glyph.html name="github" %}</a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" aria-label="LinkedIn" title="LinkedIn">{% include glyph.html name="linkedin" %}</a>
     </div>
   </div>
   <figure class="sculpture">
@@ -21,35 +22,40 @@ layout: folio
     <span>{% if zh %}三叶结{% else %}Trefoil knot{% endif %}</span><span class="drag">{% include glyph.html name="drag" %}{% if zh %}拖动旋转{% else %}Drag to rotate{% endif %}</span></figcaption>
   </figure>
 </section>
+<section class="bio" id="about">
+  <div><img src="/images/{{ site.author.avatar }}" width="180" height="180" loading="lazy" alt="{{ site.author.name }}">
+    <div class="profile-links"><a href="{{ site.author.orcid }}">ORCID</a><a href="{{ site.author.arxiv | replace: 'http:', 'https:' }}">arXiv</a><a href="{{ site.author.researchgate }}">ResearchGate</a></div>
+  </div>
+  <div><h2>{% if zh %}关于我{% else %}About me{% endif %}</h2>
+  {% if zh %}<p>我是颜显权（Xianquan Yan），也可以叫我 Sarinstein。这个名字来自萨特（<u>Sar</u>tre）和爱因斯坦（Ei<u>nstein</u>）。我的导师是物理系的 <a href="https://www.physics.nus.edu.sg/faculty/lee-ching-hua/">Lee Ching Hua</a> 和计算机科学系的 <a href="https://ml.comp.nus.edu.sg/kawaguchi">Kenji Kawaguchi</a>。我也与物理系和生物科学系的 <a href="https://www.physics.nus.edu.sg/faculty/loh-duane/">Duane Loh</a> 密切合作。</p>
+  <p>研究之余，我喜欢读哲学、经济学和心理学方面的书。</p>
+  {% else %}<p>I’m Xianquan Yan (pronounced <i>Shee-an Chwan, Yen</i>). I also go by Sarinstein, a name borrowed from Jean-Paul <u>Sar</u>tre and Albert Ei<u>nstein</u>. At NUS, I’m advised by <a href="https://www.physics.nus.edu.sg/faculty/lee-ching-hua/">Lee Ching Hua</a> in Physics and <a href="https://ml.comp.nus.edu.sg/kawaguchi">Kenji Kawaguchi</a> in Computer Science. I also work closely with <a href="https://www.physics.nus.edu.sg/faculty/loh-duane/">Duane Loh</a> in Physics and Biological Sciences.</p>
+  <p>Outside the lab, my reading often wanders into philosophy, economics and psychology.</p>{% endif %}
+  <a class="text-link" href="{{ home }}cv/">{% if zh %}查看简历{% else %}View my CV{% endif %}</a>
+  </div>
+  <div class="interests">
+    <h3>{% if zh %}研究方向{% else %}Research interests{% endif %}</h3>
+    {% for topic in site.author.interests %}
+    <details><summary>{{ topic[lang] }}</summary><p>{{ topic.detail[lang] }}</p></details>
+    {% endfor %}
+  </div>
+</section>
 <section class="featured" id="research">
   <div class="section-title">
-    <h2>{% if zh %}研究精选{% else %}Selected research{% endif %}</h2>
+    <h2>{% if zh %}精选论文{% else %}Selected publications{% endif %}</h2>
     <a href="{{ home }}publications/">{% if zh %}全部 {{ site.publications.size }} 篇论文{% else %}All {{ site.publications.size }} publications{% endif %}</a>
   </div>
   <div class="features">
-  {% assign picks = '2026-09-11-knotted-graphs,2026-12-17-false-witnesses,2026-10-06-magic-mpemba' | split: ',' %}
-  {% for key in picks %}
+  {% for pick in site.data.selected %}
+    {% assign key = pick.slug %}
     {% assign entry = site.data.stories[key] %}{% assign copy = entry[lang] %}
     <a class="feature" href="{{ home }}publication/{{ key }}{% if zh %}/{% endif %}">
-      <div class="art"><img src="/assets/folio/{{ entry.lab }}.webp" alt="" width="960" height="560"></div>
+      <div class="art"><img loading="lazy" src="/assets/folio/{{ entry.lab }}.webp" alt="" width="960" height="560"></div>
       <div class="tag">{{ copy.topic }}</div>
-      <h3>{{ copy.title }}</h3>
+      <h3 lang="en">{{ pick.name }}</h3>
       <p>{{ copy.dek }}</p>
     </a>
   {% endfor %}
-  </div>
-</section>
-<section class="bio" id="about">
-  <div><img src="/images/{{ site.author.avatar }}" width="180" height="180" loading="lazy" alt="{{ site.author.name }}">
-    <div class="profile-links"><a href="{{ site.author.orcid }}">ORCID</a><a href="{{ site.author.arxiv | replace: 'http:', 'https:' }}">arXiv</a><a href="{{ site.author.researchgate }}">ResearchGate</a><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a></div>
-  </div>
-  <div><h2>{% if zh %}关于我{% else %}About me{% endif %}</h2>
-  {% if zh %}<p>我是颜显权（Xianquan Yan），也可以叫我 Sarinstein。这个名字来自萨特（<u>Sar</u>tre）和爱因斯坦（Ei<u>nstein</u>）。我在新加坡国立大学攻读博士学位，导师是物理系的 <a href="https://www.physics.nus.edu.sg/faculty/lee-ching-hua/">Lee Ching Hua</a> 和计算机科学系的 <a href="https://ml.comp.nus.edu.sg/kawaguchi">Kenji Kawaguchi</a>，也与物理系和生物科学系的 <a href="https://www.physics.nus.edu.sg/faculty/loh-duane/">Duane Loh</a> 密切合作。</p>
-  <p>除了物理和计算机科学，我也喜欢读哲学、经济学和心理学。以下是我现在研究的几个方向。</p>
-  {% else %}<p>I’m Xianquan Yan (pronounced <i>Shee-an Chwan, Yen</i>). I also go by Sarinstein, a name borrowed from Jean-Paul <u>Sar</u>tre and Albert Ei<u>nstein</u>. At NUS, I’m advised by <a href="https://www.physics.nus.edu.sg/faculty/lee-ching-hua/">Lee Ching Hua</a> in Physics and <a href="https://ml.comp.nus.edu.sg/kawaguchi">Kenji Kawaguchi</a> in Computer Science. I also work closely with <a href="https://www.physics.nus.edu.sg/faculty/loh-duane/">Duane Loh</a> in Physics and Biological Sciences.</p>
-  <p>Outside the lab, my reading often wanders into philosophy, economics and psychology. My research spans four areas.</p>{% endif %}
-  <ul>{% for topic in site.author.interests %}<li><strong>{{ topic[lang] }}</strong><span>{{ topic.detail[lang] }}</span></li>{% endfor %}</ul>
-  <a class="text-link" href="{{ home }}cv/">{% if zh %}查看简历{% else %}View my CV{% endif %}</a>
   </div>
 </section>
 <script src="/assets/folio/sculpt.js" defer></script>

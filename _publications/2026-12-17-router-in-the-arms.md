@@ -10,7 +10,7 @@ permalink: /publication/2026-12-17-router-in-the-arms
 date: 2026-12-17
 venue: "ICLR 2027"
 status: "Accepted"
-status_zh: "已接收"
+status_zh: "已录用"
 metrics_key: iclr
 paperurl: "https://openreview.net/forum?id=c4Ev1YuUfc"
 bibtexurl: "/files/2026-12-17-router-in-the-arms.bib"

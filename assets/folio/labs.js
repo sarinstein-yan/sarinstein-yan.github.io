@@ -1,11 +1,9 @@
 // Each story runs a small, local model. The diagram, its accessible description
 // and the explanatory text update from the same controls. Nothing is sent out.
-(() => {
-  const lab=document.querySelector('[data-lab]')
-  if(!lab)return
+document.querySelectorAll('[data-lab]').forEach(lab => {
   const zh=document.documentElement.lang.startsWith('zh'), t=(en,cn)=>zh?cn:en
   const root=lab.querySelector('.visual'), controls=lab.querySelector('.controls')
-  const note=document.querySelector('.labnote'), output=lab.querySelector('.output')
+  const note=lab.nextElementSibling, output=lab.querySelector('.output')
   const red='var(--red)', blue='var(--blue)', ink='var(--ink)', muted='var(--muted)', paper='var(--bg)', line='var(--line)'
   const {abs,sin,cos,sqrt,exp,round,PI,log2}=Math
   const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
@@ -72,24 +70,79 @@
   }
   const demos = {
     fermi(){
-      const level=slider(t('Energy','能量'),20,190,73,1,n=>(n/100).toFixed(2))
-      // Contours of the two-well dispersion E=(x²−1)²+y².
-      function contour(e){
-        const outer=sqrt(1+sqrt(e)),inner=sqrt(Math.max(0,1-sqrt(e)))
-        function loop(l,r){
-          return trace(244,u=>{
-            const x=(l+r)/2+(r-l)*cos(u*2*PI)/2
-            return [300+x*146,179+(u<.5?-1:1)*sqrt(Math.max(0,e-(x*x-1)**2))*90]
-          })+'Z'
-        }
-        return e<1?loop(-outer,-inner)+loop(inner,outer):loop(-outer,outer)
-      }
-      const backdrop=seq(27,i=>path(contour(.024+i*.086),blue,1.05,'none',.34))
+      // Two unit circles in perpendicular planes. A connector joins their
+      // inward x extrema. Moving the centers beyond two radii unlinks the pair.
+      const apart=choice([t('Linked','相扣'),t('Unlinked','分开')])
+      const turn=slider(t('View angle','视角'),-85,85,21,1,v=>v+'°')
+      const radius=slider(t('Tube thickness','管径'),0,100,62,1,n=>n+'%')
       return ()=>{
-        const e=level()/100
-        const label=e<1?t('Two pockets','两个口袋'):e===1?t('Just touching','刚好接触'):t('One pocket','一个口袋')
-        const fig=backdrop+path(contour(e),'none',0,red,.17)+path(contour(e),red,4)+dot(300,179,6,ink,paper,2)+edge(300,165,300,64,ink,1.5,1,'4 6')+text(300,47,t('Saddle','鞍点'),ink,22)+text(300,351,label,ink,25)
-        show(fig,e<1?t('Two separate pockets. Raise the energy to 1.00 to bring their tips together.','两个口袋彼此分开。把能量升到 1.00，尖端就会相遇。'):e===1?t('Right at the saddle the two boundaries meet. One more step opens a neck.','两条边界刚好在鞍点相遇。再升一点，就会出现连通的颈部。'):t('One connected pocket. The new bridge is the signature of a change in topology.','两个口袋连成一个。中间长出的桥，就是拓扑改变的标志。'),t('Illustrative 2D energy contours. The highlighted line traces a constant energy in a two-well model.','二维双阱模型示意。高亮曲线连接所有能量相同的点。'))
+        const d=apart()?1.32:.61, a=turn()*PI/180, tilt=.83
+        const spanY=d*abs(sin(a)*sin(tilt))+Math.max(sin(tilt),Math.hypot(sin(a)*sin(tilt),cos(tilt)))
+        const zoom=Math.min(apart()?104:129,133/spanY), tube=7+radius()*.37
+        function project(x,y,z){
+          const u=x*cos(a)+z*sin(a),v=z*cos(a)-x*sin(a)
+          return [pos(300+zoom*u),pos(161+zoom*(y*cos(tilt)-v*sin(tilt))),v*cos(tilt)+y*sin(tilt)]
+        }
+        const pieces=[]
+        function strand(f,c,n){
+          for(let j=0;j<n;j++){
+            const p=f(j/n), q=f((j+1)/n)
+            pieces.push({p,q,c,depth:(p[2]+q[2])/2})
+          }
+        }
+        strand(t=>project(-d+cos(t*PI*2),sin(t*PI*2),0),blue,176)
+        strand(t=>project(d+cos(t*PI*2),0,sin(t*PI*2)),red,176)
+        strand(t=>project((1-d)*(1-2*t),0,0),ink,26)
+        const junctions=[project(1-d,0,0),project(d-1,0,0)]
+        for(const p of junctions)pieces.push({p,depth:p[2]+.024})
+        let s=''
+        for(const {p,q,c} of pieces.sort((a,b)=>a.depth-b.depth)){
+          if(!q){s+=dot(p[0],p[1],8,ink,paper,3);continue}
+          const [x,y]=p,[u,v]=q
+          s+=edge(x,y,u,v,paper,tube+3)+edge(x,y,u,v,c,tube)
+          if(tube>10)s+=edge(x,y-tube*.16,u,v-tube*.16,'#ffffff',tube*.39,.23)
+        }
+        // Keep the branch points on top of their adjoining tubes in a side view.
+        if(abs(turn())<48)for(const p of junctions)s+=dot(p[0],p[1],8,ink,paper,3)
+        const lk=apart()?0:1
+        s+=text(300,350,t('Absolute linking number  ','环绕数的绝对值 |Lk|  ')+lk,ink,23)
+        show(s,lk?t('The loops are interlocked. Even with the bridge removed, you could not pull them apart without a cut.','两个环彼此相扣。即使拆掉桥，也得剪断其中一个环才能分开。'):t('Same two junctions, same bridge. This time removing the bridge would free the two loops.','还是两个连接点、一座桥。这一次拆掉桥，就能让两环各自分开。'),t('Two illustrative embeddings of a handcuff graph. Shrinking the tubes reveals the graph. Switching between the two embeddings changes its topology.','同一个手铐图在三维空间中的两种嵌入。收细管道可以看清骨架，切换空间排布则会改变拓扑。'))
+      }
+    },
+    tib2(){
+      // Supplement, Table tib2_qo. Rows are [outer F, inner F, outer Rs, inner Rs].
+      // Frequencies in kT, g = 2. First-harmonic stationary-phase approximation.
+      const rows=[
+        [[5.624,3.525,-.43,-.05],[5.504,3.681,-.85,-.56]],
+        [[5.750,3.342,-.41,.05],[5.668,3.460,-.66,-.21]],
+        [[5.712,3.360,-.41,.03],[5.620,3.510,-.71,-.30]]
+      ]
+      const angle=choice(['B ∥ c',t('6.5° toward a','向 a 轴偏转 6.5°')])
+      const model=choice([t('Reference','参考模型'),'PBE','PBEsol'])
+      const equal=choice([t('TiB₂','TiB₂'),t('Equal Berry phases','假设 Berry 相位相同')])
+      return ()=>{
+        const [outer,inner,so,si]=rows[model()][angle()]
+        const sign=(so*si>0?1:-1)*(equal()?-1:1)
+        const phase=(sign>0?'+':'−')+'π/2'
+        const n=equal()?2:3
+        let s=dot(133,124,97,red,'none')+dot(133,124,92,paper)+dot(133,124,63,blue)+dot(133,124,58,paper)
+        for(let i=0;i<n;i++){
+          const a=i*2*PI/3-.5,x=133+79*cos(a),y=124+79*sin(a)
+          s+=edge(x-6,y-6,x+6,y+6,ink,3.5)+edge(x-6,y+6,x+6,y-6,ink,3.5)
+        }
+        s+=text(133,111,t('Berry Δφ','Berry Δφ'),ink,19)+text(133,155,equal()?'0':'π',ink,28)
+        s+=text(265,56,t('Outer','外轨道'),red,21,'start')+text(565,56,outer.toFixed(3)+' kT',red,23,'end')
+        s+=text(265,97,t('Inner','内轨道'),blue,21,'start')+text(565,97,inner.toFixed(3)+' kT',blue,23,'end')
+        s+=edge(265,118,565,118,line,2)+text(265,154,t('Oscillation phase offset','振荡相位差（外减内）'),muted,20,'start')
+        s+=text(265,202,phase,ink,39,'start')
+        s+=edge(39,285,562,285,muted,1)
+        // Normalized, extrapolated intercepts. Only the phase difference matters.
+        for(const [freq,off,col] of [[outer,sign*PI/2,red],[inner,0,blue]])
+          s+=path(trace(220,t=>[39+523*t,285-39*cos(2*PI*freq*.81*t+off)]),col,3)
+        s+=text(300,361,t('Inverse field (schematic)','磁场强度的倒数（示意）'),muted,20)
+        const prefix=equal()?t('Control: even parity, same two frequencies. ','假设有偶数条节线穿过环带，保持两个频率不变。'):t('Three nodal strands pierce the annulus. ','三条节线穿过环带。')
+        const result=angle()?t('All three models agree on ','三种计算得到的振荡相位差均为 ')+phase+t(' at this tilt.','。'):t('Near the spin zero this model gives ','此处接近自旋零点，当前模型给出的振荡相位差为 ')+phase+t('. Try the other models.','。换个模型试试。')
+        show(s,prefix+result,t('TiB₂ model predictions, not measurements. Crosses mark nodal strands schematically. Curves show normalized fundamentals versus inverse field with an arbitrary common phase.','图中数值来自 TiB₂ 的理论计算。叉号示意节线穿过环带的位置。两条曲线表示归一化的磁化振荡基频分量，共同相位参考点可任意选取。'))
       }
     },
     witness(){
@@ -104,7 +157,7 @@
           return edge(107,y,470,y,muted,2,1,'6 6')+dot(95,y,40,paper,ink)+text(95,y+7,i?ben:ada)+rect(214,y-36,177,72,color,11)+dot(x,y,10,'none','#fff',4)+edge(x+10,y,x+34,y,'#fff',4)+edge(x+29,y,x+29,y+9,'#fff',4)+text(332,y+7,i?(yes?t('Red','红色'):t('Green','绿色')):t('Blue','蓝色'),'#fff')+rect(446,y-34,110,68,paper,10)+text(501,y+7,i?t('Apple','苹果'):t('Pear','梨'))
         })
         if(yes)s+=path('M455 50C585 50 440 225 377 229',red,3,'none',1,'5 7')
-        show(s,yes?t('Ben now backs up the color in the bad hint. Ada still gets a pear, and Ben still gets an apple.','小林的钥匙颜色恰好支持了错误提示。小安依然拿到梨，小林依然拿到苹果。'):t('Neither key matches the hint. Both the green and red lockers hold an apple, so switching Ben’s key will preserve both lunches.','两把钥匙都与提示不符。绿柜和红柜都装着苹果，给小林换钥匙不会改变任何人的午餐。'),t('A two-step lookup puzzle. The diagram shows the facts given to a model, without predicting a model’s answer.','两步查表示例。图中展示输入给模型的事实，不推测模型的实际回答。'))
+        show(s,yes?t('Ben now backs up the color in the bad hint. Ada still gets a pear, and Ben still gets an apple.','小林的钥匙和便条写的颜色相同，便条却说错了人。小安依然拿到梨，小林依然拿到苹果。'):t('Neither key matches the hint. Both the green and red lockers hold an apple, so switching Ben’s key will preserve both lunches.','两把钥匙都与提示不符。绿柜和红柜都装着苹果，给小林换钥匙不会改变任何人的午餐。'),t('A two-step lookup puzzle. The diagram shows the facts given to a model, without predicting a model’s answer.','这是一个需要查两次表的例子。图中只展示题设信息，模型实际如何回答请看下文。'))
       }
     },
     magic(){
@@ -112,7 +165,7 @@
       const a=x=>.09+.8*(1-exp(-6.7*x)), b=x=>.48+.22*(1-exp(-3.8*x))
       return ()=>{
         const x=time()/100
-        show(race(a,b,x,t('Quantum magic','量子魔力'),t('Less at first','起初较少'),t('More at first','起初较多')),x<.001?t('The blue state starts ahead.','蓝色状态起步领先。'):a(x)<b(x)?t('Orange is catching up. Blue still leads.','橙色状态积累得更快，蓝色仍然领先。'):x<.63?t('Orange has overtaken blue. Each state is heading for its own plateau.','橙色已经反超。两种状态正走向各自的平台。'):t('Orange levels off first and finishes higher. The finish lines are different.','橙色先趋于平稳，最终也更高。两者的终点不同。'),t('Schematic curves in relative units. Experimental traces from IBM processors are in the paper.','曲线为相对单位示意。IBM 处理器的实验曲线见论文。'))
+        show(race(a,b,x,t('Quantum magic','Quantum magic'),t('Less at first','起初较少'),t('More at first','起初较多')),x<.001?t('The blue state starts ahead.','蓝线的初始值更高。'):a(x)<b(x)?t('Orange is catching up. Blue still leads.','橙线正在追赶，蓝线仍然领先。'):x<.63?t('Orange has overtaken blue. Each state is heading for its own plateau.','橙色已经反超。两条曲线正逐渐接近各自的稳定值。'):t('Orange levels off first and finishes higher. The finish lines are different.','橙色先趋于平稳，最终也更高。两者的终点不同。'),t('Schematic curves in relative units. Experimental traces from IBM processors are in the paper.','这里用示意曲线展示反超过程，IBM 处理器上的实测结果见论文。'))
       }
     },
     dipole(){
@@ -121,7 +174,7 @@
         const g=gain()/100
         const share=x=>1/(1+4*exp(-11*g*x))
         const a=x=>.95*((1-share(x))*exp(-1.9*x)+share(x)*exp(-6*x)), b=x=>.6*exp(-2.7*x)
-        show(race(a,b,1,t('Distance from symmetry','偏离对称性的程度'),t('Further at first','起点更远'),t('Closer at first','起点更近')),t('Mobile share at the end: ','末时刻活跃组占比为 ')+pct(share(1))+(a(1)<b(1)?t('. Orange finishes closer despite starting further away.','。橙色起点更远，结束时却更接近对称状态。'):t('. Orange is still further away at the end.','。到最后，橙色依然离对称状态更远。')),t('Two illustrative decay channels with changing weights. These curves are a conceptual example.','两个弛豫通道的加权示意，用于说明机制。'))
+        show(race(a,b,1,t('Distance from symmetry','偏离对称性的程度'),t('Further at first','起点更远'),t('Closer at first','起点更近')),t('Mobile share at the end: ','演化结束时，活动范围较大的一组占比为 ')+pct(share(1))+(a(1)<b(1)?t('. Orange finishes closer despite starting further away.','。橙色起点更远，结束时却更接近对称状态。'):t('. Orange is still further away at the end.','。到最后，橙色依然离对称状态更远。')),t('Two illustrative decay channels with changing weights. These curves are a conceptual example.','两个弛豫通道的加权示意，用于说明机制。'))
       }
     },
     hsg(){
@@ -135,7 +188,7 @@
         for(const [x,y] of [[45,120],[68,280],[547,95],[550,270]])s+=dot(x,y,9,ink)
         s+=dot(127,180,12,ink,paper,3)+dot(470,180,12,ink,paper,3)+text(112,145,'A')+text(488,145,'B')
         show(s+text(300,340,m===2?t('1 edge','1 条边'):t('3 edges','3 条边'),ink,26),
-          [t('Three curves share the same endpoints. The map knows where each one goes.','三条曲线连接相同的端点，地图记得每条路具体怎么走。'),t('We kept the number three. The bends are gone.','我们还知道有三条路，但沿途的转弯已经消失。'),t('Only a connection remains. One route and three routes now look identical.','只剩下是否相连。一条路和三条路现在看起来一模一样。')][m],t('An invented spectral map to illustrate which information survives each representation.','用虚构的能谱图比较不同表示方法保留下来的信息。'))
+          [t('Three curves share the same endpoints. The map knows where each one goes.','三条曲线连接相同的端点，图中保留了每条路的走向。'),t('We kept the number three. The bends are gone.','我们还知道有三条路，但沿途的转弯已经消失。'),t('Only a connection remains. One route and three routes now look identical.','只剩下是否相连。一条路和三条路现在看起来一模一样。')][m],t('An invented spectral map to illustrate which information survives each representation.','用虚构的能谱图比较不同表示方法保留下来的信息。'))
       }
     },
     line(){
@@ -154,7 +207,7 @@
         nodes.forEach(p=>{s+=dot(...p,11,ink,paper,3)})
         dual.forEach(([x,y],i)=>{s+=dot(x,y,23,paper,color(i),4)+text(x,y+8,'ABCD'[i],color(i),24)})
         const near=[0,1,2,3].filter(i=>adjacent(k,i)).map(i=>'ABCD'[i])
-        show(s+text(144,331,t('Roads','原图'))+text(449,331,t('Line graph','线图')),t('Road ','道路 ')+'ABCD'[k]+t(' meets ',' 与 ')+near.join(' / ')+t('. Every blue road becomes a direct neighbor of the selected point.',' 相接。蓝色的路都成了右图中所选点的邻居。'),t('Exact line graph of a five-junction example.','一个五路口小图及其对应的线图。'))
+        show(s+text(144,331,t('Roads','原图'))+text(449,331,t('Line graph','线图')),t('Road ','道路 ')+'ABCD'[k]+t(' meets ',' 与 ')+near.join(' / ')+t('. Every blue road becomes a direct neighbor of the selected point.',' 相接。蓝色的路都成了右图中所选点的邻居。'),t('Exact line graph of a five-junction example.','一张有五个路口的道路图和它对应的线图。'))
       }
     },
     life(){
@@ -176,14 +229,14 @@
         })
         gen++
       }
-      buttons([t('Step','走一代'),t('10 steps','走十代'),t('Restart grid','重开网格')],i=>{
+      buttons([t('Step','演化 1 代'),t('10 steps','演化 10 代'),t('Restart grid','恢复初始图案')],i=>{
         if(i===2)reset()
         else for(let j=0;j<(i?10:1);j++)step()
       })
       return ()=>{
         const avg=cells.reduce((a,b)=>a+b,0)/cells.length
         const s=seq(cells.length,i=>rect(31+18*(i%w),12+18*Math.floor(i/w),16,16,cells[i]>.75?red:blue,2,.07+.93*cells[i]))
-        show(s+text(300,352,t('Generation ','第 ')+gen+(zh?' 代':'')),t('Mean brightness is ','平均亮度为 ')+pct(avg)+t('. Restart the grid after changing λ to compare from the beginning.','。改动 λ 后重开网格，可以从相同的起点比较。'),t('Logistic update on a 30 × 17 grid with wrapping edges. A short run cannot locate a critical point.','30 × 17 周期边界网格上的连续生命游戏。短时间演示无法确定临界点。'))
+        show(s+text(300,352,t('Generation ','第 ')+gen+(zh?' 代':'')),t('Mean brightness is ','平均亮度为 ')+pct(avg)+t('. Restart the grid after changing λ to compare from the beginning.','。改动 λ 后恢复初始图案，可以从相同的起点比较。'),t('Logistic update on a 30 × 17 grid with wrapping edges. A short run cannot locate a critical point.','30 × 17 周期边界网格上的连续生命游戏。短时间演示无法确定临界点。'))
       }
     },
     knot(){
@@ -200,8 +253,8 @@
           s+=text(x,222,'+'+i,ink,23)
         }
         s+=text(159,295,(3**n).toLocaleString('en-US'),red,38)+text(439,295,2*n+1,blue,38)
-        s+=text(159,332,t('All histories','所有选择'))+text(439,332,t('Distinct sums','不同的和'))
-        show(s,t('Give each choice a score of 0, 1 or 2. After ','给三种选择分别记 0、1、2 分。经过 ')+n+t(' crossings the sums run from 0 to ',' 处交叉，总分从 0 到 ')+2*n+t('. Many histories can reach the same sum.','。不同路径可以得到相同的总分。'),t('Counting analogy only. The three local replacements are shown above. Sums stand in for shared states, not polynomial values.','计数类比。图中给出三种局部替换，分数仅用来类比合并状态，不能用来计算山田多项式。'))
+        s+=text(159,332,t('All histories','选择组合数'))+text(439,332,t('Distinct sums','总分的种数'))
+        show(s,t('Give each choice a score of 0, 1 or 2. After ','三种处理方式分别记 0、1、2 分。经过 ')+n+t(' crossings the sums run from 0 to ',' 处交叉，总分从 0 到 ')+2*n+t('. Many histories can reach the same sum.','。不同路径可以得到相同的总分。'),t('Counting analogy only. The three local replacements are shown above. Sums stand in for shared states, not polynomial values.','这里用相同的总分类比可以合并的状态。实际计算 Yamada 多项式时，要比较的是剩余图的连接关系。'))
       }
     },
     mitigate(){
@@ -234,7 +287,7 @@
         }
         s+=legend(t('Measured','测量'),t('Corrected','校正'),350)
         const slope=-sin(2*PI*a)
-        show(s,t('Slope per radian: reference ','每弧度斜率，参照值 ')+slope.toFixed(2)+t(', measured ','，测量值 ')+(slope*.25).toFixed(2)+t(', corrected ','，校正值 ')+(slope*g).toFixed(2)+t('. A gain of 4 matches this particular reference.','。在此例中，增益为 4 时恰好恢复参照值。'),t('A cosine with its amplitude reduced to a quarter. The dashed curve is the ideal signal. The paper calibrates multiple features with regularization.','余弦信号被压缩至四分之一的示意。虚线为理想信号。论文使用带正则化的多特征校准方法。'))
+        show(s,t('Slope per radian: reference ','以弧度为单位，参考曲线的斜率为 ')+slope.toFixed(2)+t(', measured ','，测量值 ')+(slope*.25).toFixed(2)+t(', corrected ','，校正值 ')+(slope*g).toFixed(2)+t('. A gain of 4 matches this particular reference.','。在此例中，增益为 4 时恰好恢复参照值。'),t('A cosine with its amplitude reduced to a quarter. The dashed curve is the ideal signal. The paper calibrates multiple features with regularization.','图中把余弦信号的振幅压缩到原来的四分之一。虚线为理想信号。论文使用带正则化的多特征校准方法。'))
       }
     },
     magicq(){
@@ -247,13 +300,13 @@
         const x=170+118*cos(a),y=177-118*sin(a)
         s+=path(trace(65,q=>[170+118*cos(a*q),177-118*sin(a*q)]),red,6)
         s+=edge(170,177,x,y,ink,3)+dot(x,y,10,red,paper)
-        s+=text(455,121,t('Magic, bits','魔力（比特）'))+text(455,188,entropy(a).toFixed(3),blue,50)
+        s+=text(455,121,t('Magic, bits','magic（比特）'))+text(455,188,entropy(a).toFixed(3),blue,50)
         s+=rect(360,222,190,15,line)+rect(360,222,190*entropy(a)/entropy(PI/4),15,blue)
-        show(s,angle()===45?t('The maximum on this arc is log₂(4/3), about 0.415 bits.','这段圆弧上的最大值为 log₂(4/3)，约 0.415 比特。'):angle()%90===0?t('On either axis the state is a stabilizer state. Its magic is zero.','落在坐标轴上时为稳定子态，魔力为零。'):t('The state is off the axes. Compare it with the point at 45°.','量子态偏离了坐标轴。和 45° 的点比一比。'),t('Exact second stabilizer Rényi entropy for a pure qubit on the equator of the Bloch sphere, using base-two logarithms.','精确计算布洛赫球赤道上单量子比特纯态的二阶稳定子 Rényi 熵，对数以 2 为底。'))
+        show(s,angle()===45?t('The maximum on this arc is log₂(4/3), about 0.415 bits.','这段圆弧上的最大值为 log₂(4/3)，约 0.415 比特。'):angle()%90===0?t('On either axis the state is a stabilizer state. Its magic is zero.','在坐标轴上，量子态是稳定子态，magic 为零。'):t('The state is off the axes. Compare it with the point at 45°.','量子态偏离了坐标轴。和 45° 的点比一比。'),t('Exact second stabilizer Rényi entropy for a pure qubit on the equator of the Bloch sphere, using base-two logarithms.','这里精确计算了 Bloch 球赤道上单量子比特纯态的二阶稳定子 Rényi 熵，对数以 2 为底。'))
       }
     },
     boundary(){
-      const wiring=choice([t('Neither','都不接'),t('Strong only','只接强对称'),t('Both','都接')],1)
+      const wiring=choice([t('Neither','均不接线'),t('Strong only','仅左图接线'),t('Both','两图均接线')],1)
       // Two fixed nested subsets of a square lattice. Follow connectivity
       // from the marked site, with or without a wired bottom edge.
       const links=[[0,5],[5,6],[6,11],[11,16],[16,21],[1,2],[4,9],[9,14],[14,19],[19,24],[13,14],[12,17],[7,8],[10,15],[15,20],[3,8],[8,13],[17,22]]
@@ -271,7 +324,7 @@
           part+=seq(25,i=>dot(...point(i),i===20?12:8,i===20?red:active.has(i)?blue:paper,active.has(i)?blue:muted,2))
           return part+text(150+300*q,329,wired?t('Wired','已接线'):t('Free','自由边界'),wired?blue:muted)
         })
-        show(s,t('Reachable top sites: strong ','可达顶点数，强对称 ')+counts[0]+t(', weak ','，弱对称 ')+counts[1]+t('. Wiring changes which paths connect to the orange start.','。初始接线决定哪些路能通到橙色起点。'),t('Two fixed examples of nested bond networks. This is a connectivity exercise, not a fit of critical exponents.','两张固定的嵌套网络示意，用来探索连通性，不能据此估计临界指数。'))
+        show(s,t('Reachable top sites: strong ','顶行可达的点数，左图为 ')+counts[0]+t(', weak ','，右图为 ')+counts[1]+t('. Wiring changes which paths connect to the orange start.','。初始接线决定哪些路能通到橙色起点。'),t('Two fixed examples of nested bond networks. This is a connectivity exercise, not a fit of critical exponents.','两张固定的嵌套网络示意，用来探索连通性，不能据此估计临界指数。'))
       }
     },
     cycle(){
@@ -311,7 +364,7 @@
       }
     },
     novel(){
-      const penalty=slider(t('Repeat penalty','重复折扣率'),0,100,40,1,v=>v+'%')
+      const penalty=slider(t('Repeat penalty','重复主题扣分比例'),0,100,40,1,v=>v+'%')
       const topics=[t('Beach','海滩'),t('Museum','博物馆'),t('Market','市集')]
       return ()=>{
         const q=1-penalty()/100
@@ -321,7 +374,7 @@
           const y=47+j*77
           return text(40,y+25,j+1,muted)+text(166,y+25,topics[i]+' '+(k+1),ink,21,'end')+rect(187,y,292,34,line)+rect(187,y,gain*29.2,34,[red,blue,muted][i])+text(561,y+25,gain.toFixed(1),ink,22,'end')
         }).join('')
-        show(s,t('Topics in the top four: ','前四名的主题数为 ')+new Set(top.map(a=>a.i)).size+t('. Each repeat multiplies the previous discount factor by ','。每多出现一次该主题，折扣系数就乘以 ')+pct(q)+t('.','。'),t('An exact merge for eight single-topic results. Bars show gains after the novelty penalty and before the position discount.','对八条单主题结果做精确合并。条形表示考虑新颖性之后、按排名位置折扣之前的收益。'))
+        show(s,t('Topics in the top four: ','前四条结果涵盖的主题数为 ')+new Set(top.map(a=>a.i)).size+t('. Each repeat multiplies the previous discount factor by ','。同一主题每重复一次，折扣系数就乘以 ')+pct(q)+t('.','。'),t('An exact merge for eight single-topic results. Bars show gains after the novelty penalty and before the position discount.','对八条单主题搜索结果做精确排序。图中得分已扣除主题重复的影响，尚未按排名位置打折。'))
       }
     },
     cone(){
@@ -336,7 +389,7 @@
           return text(53,y+19,j===d?t('Input','输入'):'L'+(d-j),muted,19)+seq(n,k=>rect(92+26*k,y,22,23,k<n-size?line:j&&k>=n-(w-1)?blue:red,4))
         })
         s+=legend(t('Required','需要计算'),t('Also feeds cache','也供缓存使用'),346)
-        show(s,t('Required positions including inputs: ','含输入层共需 ')+count+' / '+(n*(d+1))+t('. Each layer below can add up to ',' 个位置。每向下一层最多增加 ')+(w-1)+t(' positions on the left.',' 个左侧位置。'),t('Exact dependency widths for a toy local decoder with one final logit position. Blue rows feed keys and values for later steps. This count measures positions, not runtime.','等宽局部窗口、只需末位预测的示例。蓝格也为后续解码提供键和值。图中精确统计依赖位置，无法直接换算耗时。'))
+        show(s,t('Required positions including inputs: ','计入输入层，需要处理的位置数为 ')+count+' / '+(n*(d+1))+t('. Each layer below can add up to ','。每往下一层，窗口最多向左扩展 ')+(w-1)+t(' positions on the left.',' 个位置。'),t('Exact dependency widths for a toy local decoder with one final logit position. Blue rows feed keys and values for later steps. This count measures positions, not runtime.','各层注意力窗口等宽，只在最后一个位置预测下一个词元。蓝格还为后续解码提供键和值。位置数不能直接换算成运行时间。'))
       }
     },
     power(){
@@ -346,27 +399,27 @@
         const repeat=x*x+2*x*(1-x)*x,target=x*x/(x*x+(1-x)**2)
         const s=[x,repeat,target].map((v,i)=>{
           const y=41+109*i
-          return text(40,y,[t('Original','原始分布'),t('First repeat','先重复者胜'),t('Exact square','精确平方目标')][i],ink,21,'start')+text(558,y,pct(v),ink,23,'end')+rect(40,y+17,520,38,blue,0)+rect(40,y+17,v*520,38,red,0)
+          return text(40,y,[t('Original','原始分布'),t('First repeat','最先重复的颜色'),t('Exact square','平方后归一化')][i],ink,21,'start')+text(558,y,pct(v),ink,23,'end')+rect(40,y+17,520,38,blue,0)+rect(40,y+17,v*520,38,red,0)
         }).join('')
         show(s,t('The gap is ','两者相差 ')+(abs(repeat-target)*100).toFixed(2)+t(' percentage points. Try a fair draw, then move just off center.',' 个百分点。试试五五开，再向一边稍微移动。'),t('Exact probabilities for two colors with independent draws. Orange marks the red-ball probability. The bottom bar gives the target, without running the sampler.','独立抽取两种颜色时的精确概率。橙色代表红球，最下面一行直接显示目标分布。'))
       }
     },
     router(){
       const disagreement=slider(t('Editor disagreement','编辑分歧'),0,100,72,1,v=>v+'%')
-      const pref=slider(t('Preference for brevity','偏向简短'),0,100,65,1,v=>v+'%')
+      const pref=slider(t('Preference for brevity','偏好简短回答的程度'),0,100,65,1,v=>v+'%')
       const H=p=>p===0||p===1?0:-p*log2(p)-(1-p)*log2(1-p)
       return ()=>{
         const d=disagreement()/100,p=.5+d/2,a=pref()/100
         const score=1-H(p)
         const s=[p,1-p,a*p+(1-a)*(1-p)].map((v,i)=>{
           const y=40+i*90
-          return text(44,y,[t('Brief editor','简短派'),t('Detailed editor','详细派'),t('Your weighted mix','按偏好混合')][i],ink,21,'start')+text(556,y,pct(v),ink,22,'end')+rect(44,y+12,512,30,blue,0)+rect(44,y+12,v*512,30,red,0)
+          return text(44,y,[t('Brief editor','偏好简短'),t('Detailed editor','偏好详细'),t('Your weighted mix','按用户偏好加权')][i],ink,21,'start')+text(556,y,pct(v),ink,22,'end')+rect(44,y+12,512,30,blue,0)+rect(44,y+12,v*512,30,red,0)
         }).join('')
         show(s+legend(t('Stop','收笔'),t('Add an example','举例')),t('Disagreement: ','分歧为 ')+score.toFixed(3)+t(' bits. Your preference changes the mix while leaving the two editors’ disagreement intact.',' 比特。偏好改变混合比例，两位编辑的分歧保持不变。'),t('Two-token illustration with equal-weight Jensen–Shannon divergence. The mix visualizes preference only. The full router also uses calibration and the base model.','两个词元的示例，计算等权 Jensen–Shannon 散度。混合比例仅展示偏好，完整算法还要用到校准和基础模型。'))
       }
     },
     switch(){
-      const busy=slider(t('Experts assigned work','实际接单人数'),1,8,4)
+      const busy=slider(t('Experts assigned work','分到任务的专家数'),1,8,4)
       return ()=>{
         const n=busy(),unused=8-n
         const winner=1/(1+unused)+(unused ? .001 : 0)
@@ -377,8 +430,8 @@
           const x=52+65*j,lo=j<n?1/n:0,pr=j<n?soft:second
           s+=rect(x,270-178*lo/limit,22,178*lo/limit,red,3)+rect(x+24,270-178*pr/limit,22,178*pr/limit,blue,3)+text(x+22,301,j+1,muted,20)
         }
-        s+=text(300,48,t('Switch loss  ','均衡损失  ')+loss.toFixed(3),ink,31)
-        show(s+legend(t('Job share','任务占比'),t('Mean probability','平均概率'),353),t('Idle experts: ','空闲专家数为 ')+unused+(loss<1?t('. The loss beats the balanced score of 1 even though some experts get no work.','。有人一单未接，损失却比均分时的 1 还低。'):n===8?t('. Every expert gets an eighth of the jobs.','。每人分得八分之一的任务。'):t('. Try assigning work to four experts.','。试着只让四个人接单。')),t('Eight experts, top-one routing. Active experts split jobs evenly. The chosen expert gets just over an equal share with the idle ones. Bars rescale with the largest share.','八位专家，每次只选一位。活跃专家均分任务，赢家的候选概率比闲置者略高。纵轴按当前最大占比缩放。'))
+        s+=text(300,48,t('Switch loss  ','Switch 损失  ')+loss.toFixed(3),ink,31)
+        show(s+legend(t('Job share','任务占比'),t('Mean probability','平均概率'),353),t('Idle experts: ','闲置专家数为 ')+unused+(loss<1?t('. The loss beats the balanced score of 1 even though some experts get no work.','。有些专家从未被选中，损失却低于均匀分配时的 1。'):n===8?t('. Every expert gets an eighth of the jobs.','。每人分得八分之一的任务。'):t('. Try assigning work to four experts.','。试试只让四位专家处理任务。')),t('Eight experts, top-one routing. Active experts split jobs evenly. The chosen expert gets just over an equal share with the idle ones. Bars rescale with the largest share.','八位专家，每次只选一位。活跃专家均分任务。每次路由时，入选专家的概率略高于每位闲置专家。纵轴按当前最大占比缩放。'))
       }
     }
   }
@@ -386,4 +439,4 @@
   lab.querySelector('.reset').onclick=()=>{resetters.forEach(fn=>fn());update()}
   update()
   lab.hidden=false
-})()
+})

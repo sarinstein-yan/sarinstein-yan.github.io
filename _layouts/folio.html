@@ -33,7 +33,7 @@
 <main id="main" class="wrap">{{ content }}</main>
 <footer class="wrap foot">
   <span>© {{ site.time | date: '%Y' }} {% if zh %}颜显权{% else %}Xianquan Yan{% endif %}</span>
-  <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+  <span id="contact">{{ site.author.email | replace: '@', ' [at] ' }}</span>
   <a href="#main">{% if zh %}回到顶部{% else %}Back to top{% endif %}</a>
 </footer>
 </body>

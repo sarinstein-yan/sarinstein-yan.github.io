@@ -3,19 +3,18 @@
 {% assign reading = essay[lang] %}
 {% capture paper_link %}{% if zh %}{{ post.translation_url }}{% else %}{{ post.permalink }}{% endif %}{% endcapture %}
 <article class="pub-card" data-type="{{ essay.field }}">
-  {% unless include.detail or include.compact %}{% if reading %}<a class="pub-hook" href="{{ paper_link }}">{{ reading.title }}</a>{% endif %}{% endunless %}
   <h3 class="pub-card__title">{% if include.detail %}{{ post.title | escape }}{% else %}<a href="{{ paper_link }}">{{ post.title | escape }}</a>{% endif %}</h3>
   <p class="pub-card__authors">{{ post.authors_display }}</p>
-  {% if post.contribution %}<p class="pub-card__contribution"><em>[{% if page.lang == "zh" %}共同第一作者按字母顺序排列{% else %}{{ post.contribution | escape }}{% endif %}]</em></p>{% endif %}
+  {% if post.contribution %}<p class="pub-card__contribution"><em>[{% if page.lang == "zh" %}共同第一作者按姓氏字母顺序排列{% else %}{{ post.contribution | escape }}{% endif %}]</em></p>{% endif %}
   <p class="pub-card__venue">{% if post.venue %}<strong>{{ post.venue | escape }}</strong>{% endif %}{% assign pub_year = post.date | date: "%Y" %}{% unless post.category == 'conferences' %}<span>{{ post.year | default: pub_year }}</span>{% endunless %}</p>
-  {% if post.status %}<p class="pub-card__status">{% if post.review_venue %}{% if page.lang == "zh" %}同行评议中（期刊：{% else %}Under review at {% endif %}<strong><u>{{ post.review_venue | escape }}</u></strong>{% if page.lang == "zh" %}）{% endif %}{% else %}{% if page.lang == "zh" %}{{ post.status_zh | default: post.status | escape }}{% else %}{{ post.status | escape }}{% endif %}{% endif %}</p>{% endif %}
+  {% if post.status %}<p class="pub-card__status">{% if post.review_venue %}{% if page.lang == "zh" %}在审（{% else %}Under review at {% endif %}<strong><u>{{ post.review_venue | escape }}</u></strong>{% if page.lang == "zh" %}）{% endif %}{% else %}{% if page.lang == "zh" %}{{ post.status_zh | default: post.status | escape }}{% else %}{{ post.status | escape }}{% endif %}{% endif %}</p>{% endif %}
   {% assign metrics = post.metrics %}
   {% if post.metrics_key %}{% assign metrics = site.data.publication_metric_sources[post.metrics_key].badges %}{% endif %}
   {% if metrics %}
     <div class="pub-card__metrics">
       {% for metric in metrics %}
         {% assign metric_url = metric.url %}
-        {% if metric_url == "#conference-impact-note" and page.permalink contains "/publication/" %}
+        {% if metric_url contains "#conference-impact-note" %}
           {% assign metric_url = home | append: "publications/#conference-impact-note" %}
         {% endif %}
         <a href="{{ metric_url | escape }}" class="pub-badge">{% if page.lang == "zh" %}{{ metric.label | replace: "XinRui Tier 1 / Top", "新锐 1 区 / Top" | replace: "Impact Factor", "影响因子" | escape }}{% else %}{{ metric.label | escape }}{% endif %}</a>
@@ -23,10 +22,10 @@
     </div>
   {% endif %}
 
-  <nav class="pub-card__links" aria-label="Resources for {{ post.title | escape }}">
-    {% unless include.detail %}{% if reading %}<a class="read" href="{{ paper_link }}">{% if zh %}互动导读{% else %}Interactive story{% endif %}</a>{% endif %}{% endunless %}
+  <nav class="pub-card__links" aria-label="{% if zh %}论文资源{% else %}Resources for{% endif %} {{ post.title | escape }}">
+    {% unless include.detail %}{% if reading %}<a class="read" href="{{ paper_link }}">{% if zh %}交互式导读{% else %}Interactive story{% endif %}</a>{% endif %}{% endunless %}
     {% if post.paperurl %}<a {% if include.detail %}class="solid"{% endif %} href="{{ post.paperurl }}">{% if zh %}阅读原文{% else %}Read paper{% endif %}</a>
-    {% elsif include.detail %}<span>{% if zh %}暂无公开全文{% else %}No public full text yet{% endif %}</span><a class="solid" href="mailto:{{ site.author.email }}?subject={{ post.title | url_encode }}">{% if zh %}联系作者{% else %}Contact the author{% endif %}</a>{% endif %}
+    {% elsif include.detail %}<span>{% if zh %}全文暂未公开{% else %}No public full text yet{% endif %}</span><a class="solid" href="#contact" data-compose data-subject="{{ post.title | escape }}">{% if zh %}联系作者{% else %}Contact the author{% endif %}</a>{% endif %}
     {% if post.codeurl %}<a href="{{ post.codeurl }}">{% if page.lang == "zh" %}代码{% else %}Code{% endif %}</a>{% endif %}
     {% if post.dataseturl %}<a href="{{ post.dataseturl }}">{% if page.lang == "zh" %}数据集{% else %}Dataset{% endif %}</a>{% endif %}
     {% if post.bibtexurl %}<a href="/files/{{ paper_key }}.bib" download>BibTeX</a>{% endif %}

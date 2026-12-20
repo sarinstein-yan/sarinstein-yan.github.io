@@ -1,40 +1,48 @@
 lab: fermi
 field: physics
 en:
-  topic: >-
-    Condensed matter
-  title: >-
-    When do two islands of electrons become one?
+  topic: Condensed matter
+  title: Can a metal reveal a knot?
   dek: >-
-    A tiny shift in energy can redraw the map inside a metal. The moment two regions touch can change what an experiment detects.
+    Two loops, one bridge. Thread one loop through the other and the connections stay the same. How could a magnetic field tell the difference?
   prompt: >-
-    Move the energy level through the saddle. Watch the gap between the two pockets.
+    Compare two knotted graphs. Rotate the loops, then shrink the surrounding tubes to see the skeleton.
   lead: >-
-    Picture two hills with a low pass between them. Flood the valley and, at a particular water level, a single stretch of land splits into two islands. Something similar happens in a metal. The map here is drawn in momentum space, where each point describes a possible state of an electron.
-  subhead: >-
-    A map that remembers what sits inside what
+    A knot is a closed piece of string. Give it junctions, where strands can actually meet, and you have a knotted graph. It records both the wiring and the way that wiring sits in three dimensions. In the drawing, only the two marked junctions join the bridge to the loops. Elsewhere one strand passes in front of another.
+  subhead: A skeleton chosen by the electrons
   result: >-
-    The boundary at the Fermi energy is called a Fermi surface. A change in its connectivity or number of holes is a Lifshitz transition. Counting the pieces can miss a crucial detail. Two shells can sit side by side, or one can enclose the other.
+    Electrons in a metal occupy a region of momentum space called the Fermi sea. Where it has a network of tunnels, we can shrink the tunnels down to a graph. Many skeletons could fit the same shape. The new step is to let the energy landscape of the band pick one. It starts from lines where bands touch. When a new neck opens, the downhill paths from its saddle point trace a new edge.
   outlook: >-
-    We trace a network of loops and junctions through these shapes and keep a separate record for each boundary. Following those records through energy gives a Yamada sequence. In the paper, see how this shorthand works on band structures calculated for real materials, where a flat slice like this one misses much of the story.
+    Track this graph as the energy changes, and you have a record of the band’s topology. Some of that record has a physical signature. For example, a sufficiently thin tube around a knotted loop must have at least four extremal cross sections for a generic magnetic field direction. A simple round loop can have just two. These orbits can contribute to quantum oscillations, although several orbits may share a frequency.
+  experiment: The phase of a quantum oscillation
+  mechanism: >-
+    In titanium diboride (TiB₂), focus on two electron orbits around the same pocket. Their areas determine two oscillation frequencies. To learn about the graph, look between the orbits. For real Bloch states, each nodal strand that pierces this band of surface contributes π to the difference in Berry phase, modulo 2π. Three strands pierce it here. The outer orbit has Berry phase π and the inner one has zero.
+  observe: >-
+    Tilt the field from c toward a. Compare three band calculations, then try giving the two orbits equal Berry phases.
+  prediction: >-
+    The measurable quantity is the phase offset of each oscillating contribution to the magnetization. Curvature and spin also shift it. Along c, the inner signal is close to vanishing, so different models can give opposite signs. At a tilt of 6.5°, all three calculations predict an outer-minus-inner offset of +π/2 in the leading approximation. Equal Berry phases would give −π/2. That is a prediction an experiment can test.
   start: >-
-    Start with Figure 4. Can you match the tubes in titanium diboride (TiB₂) to the lines in its graph?
+    The arXiv link opens the earlier public version. Look for the construction of the knotted graph from the Fermi volume. The TiB₂ phase prediction above comes from the revised manuscript.
 zh:
-  topic: >-
-    凝聚态物理
-  title: >-
-    金属内部，藏着怎样的地图？
+  topic: 凝聚态物理
+  title: 金属里的结，能用磁场测出来吗？
   dek: >-
-    能量稍微变一点，两座孤岛就可能连成一片。电子世界的这一瞬间，会在金属的物性里留下痕迹。
+    两个环，中间连着一座桥。让一个环穿过另一个，连接关系丝毫未变。磁场能分辨出这种差别吗？
   prompt: >-
-    拖动能量滑块，看看两个口袋之间的缝隙何时合上。
+    对比两种纽结图。转动视角，分清前后，再把管子收细，看看里面的骨架。
   lead: >-
-    想象两座山峰，中间有一道低矮的山口。水面升过山口，原本相连的陆地就分成两座岛。金属里也有类似的地形。这里的地图画在动量空间里，每个点代表电子的一种可能状态。
-  subhead: >-
-    谁包住了谁，地图也得记得
+    把一根绳子打个结，再将两端接起来，就得到了数学上的纽结。如果允许绳子在一些点分叉或汇合，就有了纽结图（knotted graph）。它既记录哪些点相连，也记录各条边在三维空间里怎样缠绕。图中，桥和两个环只在标出的两个点相接。其他看似交叉的地方，其实有前后之分。
+  subhead: 让能带选出一副骨架
   result: >-
-    在费米能量处，这张地图上的边界叫作费米面。当它的连通方式或孔洞数发生变化，就出现了利夫希茨转变。只数一数有几块，有时会看漏关键细节。两个球壳可以并排放，也可以一层套着一层。
+    金属中，电子在动量空间里占据的区域称为费米海。对于能收缩成图的费米海，沿着管道取出骨架，往往有多种取法。我们的做法是让能带本身来选。先从两条能带相交的节线出发。当能量发生变化，费米面上出现新的颈部时，从鞍点沿最陡的方向向两侧走下去，走出的路径就给骨架添了一条边。
   outlook: >-
-    我们用带有环和分叉的空间图勾勒这些形状，给每一层边界单独做记录。再按能量把记录串起来，就得到一条山田序列。论文把这套方法用在真实材料的能带计算上，展示了二维切片背后更丰富的三维结构。
+    逐步改变能量，追踪这副骨架，就能记录能带的拓扑变化。其中一部分会留下可观测的信号。例如，对一般的磁场方向，围绕一个非平凡纽结的细管只要足够细，就至少有四条极值轨道，而普通圆环可以只有两条。这些轨道都可能贡献量子振荡，但不同轨道的频率有可能重合。
+  experiment: 量子振荡的相位透露了什么？
+  mechanism: >-
+    以二硼化钛（TiB₂）为例，同一个电子口袋上有内外两条极值轨道。两条轨道各自围出的面积决定了振荡频率。要看出纽结图的作用，还得数一数有几条节线穿过两条轨道之间的环带。当 Bloch 态可以取为实数时，每多穿过一条节线，两条轨道的 Berry 相位差就多出 π，累积到 2π 又回到原点。这里有三条节线穿过环带，外轨道的 Berry 相位为 π，内轨道为 0。
+  observe: >-
+    将磁场从 c 轴向 a 轴倾斜，对比三种能带计算的结果。再试试把两条轨道的 Berry 相位设成相同。
+  prediction: >-
+    实验能测的是磁化强度中两个振荡分量的相位。除了 Berry 相位，轨道曲率和自旋也会影响读数。磁场沿 c 轴时，内轨道的信号接近消失，模型之间甚至对相位差的正负都没有一致结论。向 a 轴偏转 6.5° 后，在首阶近似下，三种计算都预言外轨道与内轨道的振荡相位之差为 +π/2。如果两条轨道的 Berry 相位相同，结果就会变成 −π/2。这个差别可以用实验检验。
   start: >-
-    从图 4 开始，试着把二硼化钛（TiB₂）的管状费米面与下方的图骨架一一对应。
+    下方 arXiv 链接指向较早的公开版本。可以先看文中如何从费米海提取纽结图。上面关于 TiB₂ 振荡相位的预测来自修订稿。

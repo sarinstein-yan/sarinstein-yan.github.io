@@ -8,6 +8,15 @@
     try { localStorage.setItem('folio-theme',root.dataset.theme) } catch(e){}
     document.dispatchEvent(new Event('themechange'))
   }
+  // The address stays human-readable without leaving a mailto URL in the page.
+  for (const link of document.querySelectorAll('[data-compose]')) {
+    link.addEventListener('click', event => {
+      event.preventDefault()
+      const address = document.getElementById('contact').textContent.trim().replace(' [at] ', '@')
+      const subject = link.dataset.subject
+      location.href = 'mailto:' + address + (subject ? '?subject=' + encodeURIComponent(subject) : '')
+    })
+  }
   const search = document.querySelector('#find')
   if(!search)return
   const topics = document.querySelectorAll('[data-filter]')

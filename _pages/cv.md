@@ -43,12 +43,13 @@ redirect_from:
 - Reviewer, *ICLR 2027*
 
 ## Codebases and Datasets
-- [**KnottedGraph**](https://github.com/HakanAkgn/KnottedGraph): Python framework for constructing, visualizing, and analyzing knotted graphs, including scalable Yamada polynomial evaluation.
+- [**MagicQ**](https://github.com/MagicQ-Project/MagicQ): Fast evaluation of quantum magic in pure and mixed many-body states.
+- [**KnottedGraph**](https://github.com/HakanAkgn/KnottedGraph): Python tools for knotted graphs and scalable Yamada polynomial evaluation.
 
-- [**poly2graph**](https://github.com/sarinstein-yan/poly2graph): Python package for automatic Hamiltonian spectral graph construction from characteristic polynomials and Bloch Hamiltonians.
-- [**HSG-12M**](https://github.com/sarinstein-yan/HSG-12M): Codebase for downloading, processing, subsetting, and benchmarking the HSG-12M spatial multigraph dataset with NetworkX and PyTorch Geometric.
-- [**HSG-12M (Data)**](https://doi.org/10.7910/DVN/PYDSSQ): Harvard Dataverse dataset of spatial multigraphs extracted from the energy spectra of non-Hermitian crystals.
-- [**ClusterAnalyzer**](https://github.com/HakanAkgn/ClusterAnalyzer): Python library for analyzing critical behavior, self-similarity, and fractal dimensions of clusters in 2D cellular automata.
+- [**poly2graph**](https://github.com/sarinstein-yan/poly2graph): Build spectral graphs from characteristic polynomials or Bloch Hamiltonians.
+- [**HSG-12M**](https://github.com/sarinstein-yan/HSG-12M): Download, process, subset and benchmark spatial multigraphs with NetworkX and PyTorch Geometric.
+- [**HSG-12M (Data)**](https://doi.org/10.7910/DVN/PYDSSQ): Spatial multigraphs of non-Hermitian crystal spectra on Harvard Dataverse.
+- [**ClusterAnalyzer**](https://github.com/HakanAkgn/ClusterAnalyzer): Analyze criticality, self-similarity and fractal dimensions in 2D cellular automata.
 
 ## Honors and Awards
 - **China National Scholarship** (Top 0.2%), The Ministry of Education of the P.R. China, 2021

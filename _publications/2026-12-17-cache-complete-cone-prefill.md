@@ -10,7 +10,7 @@ permalink: /publication/2026-12-17-cache-complete-cone-prefill
 date: 2026-12-17
 venue: "ICLR 2027"
 status: "Accepted"
-status_zh: "已接收"
+status_zh: "已录用"
 metrics_key: iclr
 paperurl: "https://openreview.net/forum?id=LOpTNnUxFm"
 bibtexurl: "/files/2026-12-17-cache-complete-cone-prefill.bib"
