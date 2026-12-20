@@ -10,7 +10,7 @@ redirect_from:
 ## Education
 - **National University of Singapore**
   - Doctor of Philosophy - PhD, *Physics* and *Computer Science*, 2023 - present
-  - Supervisors: [Lee Ching Hua](https://www.physics.nus.edu.sg/faculty/lee-ching-hua/) and [Kenji Kawaguchi](https://ml.comp.nus.edu.sg/kawaguchi)
+  - Supervisors: [Ching Hua Lee](https://www.physics.nus.edu.sg/faculty/lee-ching-hua/) and [Kenji Kawaguchi](https://ml.comp.nus.edu.sg/kawaguchi)
   - GPA: **5.00/5.00**
 - **Sichuan University**
   - Bachelor of Science - BS, *Physics*, 2019 - 2023

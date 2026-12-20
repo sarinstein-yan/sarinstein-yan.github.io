@@ -10,7 +10,7 @@ translation_url: /cv/
 
 - **新加坡国立大学** · 2023–至今
   - 博士研究生，物理学与计算机科学；GPA：**5.00/5.00**
-  - 导师：[Lee Ching Hua](https://www.physics.nus.edu.sg/faculty/lee-ching-hua/) 与 [Kenji Kawaguchi](https://ml.comp.nus.edu.sg/kawaguchi)
+  - 导师：[Ching Hua Lee](https://www.physics.nus.edu.sg/faculty/lee-ching-hua/) 与 [Kenji Kawaguchi](https://ml.comp.nus.edu.sg/kawaguchi)
 - **四川大学** · 2019–2023
   - 理学学士，物理学；GPA：**3.96/4.00**（专业排名 1/285）
 - **加州大学伯克利分校** · 2022
