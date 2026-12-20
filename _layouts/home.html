@@ -10,10 +10,15 @@ layout: folio
     {% else %}<p>I’m a PhD candidate at the <strong>National University of Singapore</strong>. I study hidden structures in quantum matter and AI, from knots in crystals to clues that mislead neural networks.</p>{% endif %}
     <div class="contacts">
       <a class="solid" href="{{ home }}publications/">{% if zh %}探索研究{% else %}Explore research{% endif %}</a>
-      <a href="#contact" data-compose aria-label="{% if zh %}邮箱{% else %}Email{% endif %}" title="{% if zh %}发送邮件{% else %}Email{% endif %}">{% include glyph.html name="email" %}</a>
-      <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar">{% include glyph.html name="scholar" %}</a>
-      <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub">{% include glyph.html name="github" %}</a>
-      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" aria-label="LinkedIn" title="LinkedIn">{% include glyph.html name="linkedin" %}</a>
+      <nav class="profile-links" aria-label="{% if zh %}联系方式与个人主页{% else %}Contact and profiles{% endif %}">
+        <a href="#contact" data-compose aria-label="{% if zh %}邮箱{% else %}Email{% endif %}" title="{% if zh %}发送邮件{% else %}Email{% endif %}">{% include glyph.html name="email" %}</a>
+        <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar">{% include glyph.html name="scholar" %}</a>
+        <a href="{{ site.author.orcid }}" aria-label="ORCID" title="ORCID"><span aria-hidden="true">&#xe9d9;</span></a>
+        <a href="{{ site.author.arxiv | replace: 'http:', 'https:' }}" aria-label="arXiv" title="arXiv"><span aria-hidden="true">&#xe974;</span></a>
+        <a href="{{ site.author.researchgate }}" aria-label="ResearchGate" title="ResearchGate"><span aria-hidden="true">&#xe95e;</span></a>
+        <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub">{% include glyph.html name="github" %}</a>
+        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" aria-label="LinkedIn" title="LinkedIn">{% include glyph.html name="linkedin" %}</a>
+      </nav>
     </div>
   </div>
   <figure class="sculpture">
@@ -23,10 +28,8 @@ layout: folio
   </figure>
 </section>
 <section class="bio" id="about">
-  <div><img src="/images/{{ site.author.avatar }}" width="180" height="180" loading="lazy" alt="{{ site.author.name }}">
-    <div class="profile-links"><a href="{{ site.author.orcid }}">ORCID</a><a href="{{ site.author.arxiv | replace: 'http:', 'https:' }}">arXiv</a><a href="{{ site.author.researchgate }}">ResearchGate</a></div>
-  </div>
-  <div><h2>{% if zh %}关于我{% else %}About me{% endif %}</h2>
+  <img src="/images/{{ site.author.avatar }}" width="180" height="180" loading="lazy" alt="{{ site.author.name }}">
+  <div class="about-copy"><h2>{% if zh %}关于我{% else %}About me{% endif %}</h2>
   {% if zh %}<p>我是颜显权（Xianquan Yan），也可以叫我 Sarinstein。这个名字来自萨特（<u>Sar</u>tre）和爱因斯坦（Ei<u>nstein</u>）。我的导师是物理系的 <a href="https://www.physics.nus.edu.sg/faculty/lee-ching-hua/">Lee Ching Hua</a> 和计算机科学系的 <a href="https://ml.comp.nus.edu.sg/kawaguchi">Kenji Kawaguchi</a>。我也与物理系和生物科学系的 <a href="https://www.physics.nus.edu.sg/faculty/loh-duane/">Duane Loh</a> 密切合作。</p>
   <p>研究之余，我喜欢读哲学、经济学和心理学方面的书。</p>
   {% else %}<p>I’m Xianquan Yan (pronounced <i>Shee-an Chwan, Yen</i>). I also go by Sarinstein, a name borrowed from Jean-Paul <u>Sar</u>tre and Albert Ei<u>nstein</u>. At NUS, I’m advised by <a href="https://www.physics.nus.edu.sg/faculty/lee-ching-hua/">Lee Ching Hua</a> in Physics and <a href="https://ml.comp.nus.edu.sg/kawaguchi">Kenji Kawaguchi</a> in Computer Science. I also work closely with <a href="https://www.physics.nus.edu.sg/faculty/loh-duane/">Duane Loh</a> in Physics and Biological Sciences.</p>
@@ -48,12 +51,12 @@ layout: folio
   <div class="features">
   {% for pick in site.data.selected %}
     {% assign key = pick.slug %}
-    {% assign entry = site.data.stories[key] %}{% assign copy = entry[lang] %}
+    {% assign entry = site.data.stories[key] %}
     <a class="feature" href="{{ home }}publication/{{ key }}{% if zh %}/{% endif %}">
-      <div class="art"><img loading="lazy" src="/assets/folio/{{ entry.lab }}.webp" alt="" width="960" height="560"></div>
-      <div class="tag">{{ copy.topic }}</div>
+      {% include selected-figure.html %}
+      <div class="tag">{{ pick.topic[lang] | escape }}</div>
       <h3 lang="en">{{ pick.name }}</h3>
-      <p>{{ copy.dek }}</p>
+      <p>{{ pick.teaser[lang] | escape }}</p>
     </a>
   {% endfor %}
   </div>

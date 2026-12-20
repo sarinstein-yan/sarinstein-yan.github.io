@@ -32,23 +32,23 @@ author:
     - en: AI + Physics
       zh: 人工智能与物理
       detail:
-        en: The science of AI, neural network interpretability and graph representation learning.
-        zh: 人工智能的基础机理、神经网络可解释性和图表示学习。
+        en: The physics of AI, AI for physics, neural network interpretability, and graph representation learning.
+        zh: 人工智能的物理基础、人工智能在物理研究中的应用、神经网络可解释性与图表示学习。
     - en: Quantum Information Science
       zh: 量子信息科学
       detail:
-        en: Quantum simulation, quantum machine learning and error mitigation.
-        zh: 量子模拟、量子机器学习和量子误差缓解。
-    - en: Topological Non-Hermitian Physics
-      zh: 拓扑非厄米物理
+        en: Quantum simulation, quantum machine learning, and quantum error mitigation.
+        zh: 量子模拟、量子机器学习与量子误差缓解。
+    - en: Topology in Non-Hermitian Physics
+      zh: 非厄米拓扑物理
       detail:
-        en: Topological phenomena in non-Hermitian systems.
-        zh: 非厄米系统中涌现的新颖拓扑现象。
+        en: Topological phenomena in non-Hermitian systems and their signatures in complex energy spectra.
+        zh: 非厄米系统中的拓扑现象，以及这些现象在复能谱中的表现。
     - en: Complex Systems and Nonlinear Dynamics
       zh: 复杂系统与非线性动力学
       detail:
-        en: Patterns in social and neural systems.
-        zh: 社会与神经系统中的复杂现象。
+        en: How local interactions give rise to collective behavior, including patterns in social and neural systems.
+        zh: 研究局部相互作用如何产生集体行为，例如社会系统和神经系统中涌现的群体活动模式。
   location         : "Singapore"
   employer         : "National University of Singapore"
   uri              : # URL

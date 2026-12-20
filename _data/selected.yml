@@ -1,12 +1,86 @@
+# Homepage labels are independent of the broader filters in the publication index.
 - slug: 2026-12-17-false-witnesses
   name: False Witnesses
+  topic:
+    en: Mechanistic Interpretability
+    zh: 机制可解释性
+  figure: Fig. 1d
+  teaser:
+    en: One irrelevant fact nearly doubled how often the models followed a wrong hint. How did it redirect their attention?
+    zh: 一条无关的真消息，让模型听信错误提示的比例几乎翻倍。它是怎样引开模型的注意力的？
+  alt:
+    en: Across eight models, the mean rate of following the wrong hint rises from 27.4% to 54.8% when an irrelevant record matches it.
+    zh: 在八个模型中，加入一条碰巧符合错误提示的无关记录后，模型听信错误提示的平均比例从 27.4% 升至 54.8%。
+  # Fig. 1d, same eight models in the two conditions, 4,096 pairs per model.
+  # Counts are kept in pairs so model-to-model variation remains visible.
+  pairs: [[1032, 2962], [0, 0], [2116, 3877], [2425, 3920], [0, 1], [1170, 3266], [2, 3], [2245, 3928]]
 - slug: 2025-06-hsg12m
   name: HSG-12M
+  topic:
+    en: AI for Physics & Math
+    zh: AI 在物理与数学中的应用
+  figure: Fig. 2(diii)
+  teaser:
+    en: A crystal’s energy spectrum traces a network of curves in the complex plane. What would a model miss if we straightened them?
+    zh: 晶体的能谱在复平面上勾勒出一张路网。如果把弯曲的路拉直，模型会漏掉什么信息？
+  alt:
+    en: A crystal’s complex energy spectrum at t = i, with multiple curved edges joining the same vertices.
+    zh: 参数 t = i 时的复能谱图。同一对顶点之间可以有多条形状各异的曲线。
 - slug: 2026-09-11-knotted-graphs
   name: Knotted Graphs
+  topic:
+    en: Condensed Matter Physics
+    zh: 凝聚态物理
+  figure: Fig. 2d
+  teaser:
+    en: Two interlocked loops and a bridge form the skeleton of a Fermi sea. Can a magnetic field reveal how the loops are linked?
+    zh: 两个相扣的环，加上一座桥，就能勾勒出费米海的骨架。用磁场能测出两个环是怎样缠绕的吗？
+  alt:
+    en: Two interlocked loops and one bridge meet at two red junctions in the Hopf-linked handcuff graph.
+    zh: 两个彼此相扣的环通过一条桥相连。红点标出了桥与两个环相接的顶点。
 - slug: 2026-12-17-exact-probability-powering
   name: Exact Probability Powering
+  topic:
+    en: Probabilistic Methods
+    zh: 概率方法
+  figure: Fig. 1 (right)
+  teaser:
+    en: Can you sample in proportion to squared probabilities without knowing them? The orange bars show where a tempting shortcut goes wrong.
+    zh: 不知道原概率，能按概率的平方抽样吗？橙色柱子揭示了选取最先重复结果的偏差。
+  alt:
+    en: For four outcomes with probabilities 1/2, 1/4, 1/8, 1/8, the first repeat and the normalized square give different output distributions.
+    zh: 四种结果的概率依次为 1/2、1/4、1/8、1/8。取最先重复的结果与将概率平方再归一化，得到的分布不同。
+  # Analytic probabilities from Fig. 1, target (denominator 22), first collision (1024).
+  probabilities: [[16, 656], [4, 226], [1, 71], [1, 71]]
 - slug: 2026-10-06-magic-mpemba
   name: Magic Mpemba Effect
+  topic:
+    en: Quantum Information
+    zh: 量子信息
+  figure: Fig. 3a
+  teaser:
+    en: In a simulation of ten spins, the green curve starts with zero magic and overtakes both rivals. What lets it pull ahead?
+    zh: 在十个自旋的模拟中，绿线代表的量子态起初没有 magic。它是怎样接连超过另外两种量子态的？
+  alt:
+    en: Noiseless predictions for ten localized spins. The state starting with zero magic overtakes both other states.
+    zh: 十个自旋在局域化条件下的无噪声理论曲线。起初 magic 为零的量子态先后超过另两种量子态。
+  # Fig. 3a, localized TFS, noiseless curves digitized at Floquet periods 0–7.
+  series:
+    - angle: 0.25π
+      values: [4.15037, 4.75854, 4.44828, 4.72689, 4.87779, 4.99431, 4.99392, 5.073]
+    - angle: 0.35π
+      values: [2.57782, 4.67538, 4.70631, 5.31433, 5.72888, 6.12445, 6.10925, 6.14579]
+    - angle: 0.50π
+      values: [0, 3.04435, 4.01302, 4.81169, 6.18954, 6.68612, 6.73335, 6.7732]
 - slug: 2026-12-17-switch-routing
   name: Switch Load Balancing
+  topic:
+    en: Optimization
+    zh: 优化
+  figure: Fig. 1b
+  teaser:
+    en: Split the work evenly among three experts and the loss is 1. Leave one idle and it can approach 0.75. What does the metric miss?
+    zh: 三位专家均分任务，负载均衡损失是 1。让其中一位闲着，损失却能逼近 0.75。这个指标漏掉了什么？
+  alt:
+    en: For three experts, the orange surface has its minimum of 1 at the center. The blue lower envelope reaches 0.75 at each edge midpoint, where one expert is idle.
+    zh: 橙色曲面在中心取得最小值 1。蓝色曲面在三条边的中点降至 0.75，此时恰有一位专家闲置。
