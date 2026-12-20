@@ -2,6 +2,7 @@
 layout: vita
 lang: zh
 title: "简历"
+description: "颜显权的个人简历，包括教育经历、学术论文、工作与教学经历、学术服务、开源项目和获奖情况。"
 permalink: /zh/cv/
 translation_url: /cv/
 ---
@@ -40,7 +41,6 @@ translation_url: /cv/
 
 - [**MagicQ**](https://github.com/MagicQ-Project/MagicQ)：高效计算多体纯态和混合态的 quantum magic。
 - [**KnottedGraph**](https://github.com/HakanAkgn/KnottedGraph)：用于构建和分析纽结图、计算 Yamada 多项式的 Python 工具包。
-
 - [**poly2graph**](https://github.com/sarinstein-yan/poly2graph)：从特征多项式或 Bloch 哈密顿量自动提取能谱图的 Python 工具包。
 - [**HSG-12M**](https://github.com/sarinstein-yan/HSG-12M)：基于 NetworkX 和 PyTorch Geometric，支持下载和处理空间多重图数据、提取子集及开展基准测试。
 - [**HSG-12M (Data)**](https://doi.org/10.7910/DVN/PYDSSQ)：从非厄米晶体能谱中提取的空间多重图数据集，托管于 Harvard Dataverse。

@@ -106,7 +106,7 @@ document.querySelectorAll('[data-lab]').forEach(lab => {
         if(abs(turn())<48)for(const p of junctions)s+=dot(p[0],p[1],8,ink,paper,3)
         const lk=apart()?0:1
         s+=text(300,350,t('Absolute linking number  ','环绕数的绝对值 |Lk|  ')+lk,ink,23)
-        show(s,lk?t('The loops are interlocked. Even with the bridge removed, you could not pull them apart without a cut.','两个环彼此相扣。即使拆掉桥，也得剪断其中一个环才能分开。'):t('Same two junctions, same bridge. This time removing the bridge would free the two loops.','还是两个连接点、一座桥。这一次拆掉桥，就能让两环各自分开。'),t('Two illustrative embeddings of a handcuff graph. Shrinking the tubes reveals the graph. Switching between the two embeddings changes its topology.','同一个手铐图在三维空间中的两种嵌入。收细管道可以看清骨架，切换空间排布则会改变拓扑。'))
+        show(s,lk?t('The loops are interlocked. Even with the bridge removed, you could not pull them apart without a cut.','两个环彼此相扣。即使拆掉桥，也得剪断其中一个环才能分开。'):t('Same two junctions, same bridge. This time removing the bridge would free the two loops.','还是两个连接点、一座桥。这一次拆掉桥，就能让两环各自分开。'),t('Two illustrative embeddings of a handcuff graph. Shrinking the tubes reveals the graph. Switching between the two embeddings changes its topology.','这是同一张手铐图在三维空间中的两种嵌入。这里用两环的环绕数（linking number）来区分它们。取绝对值后，读数与给两个环选取的方向无关。'))
       }
     },
     tib2(){
@@ -165,7 +165,7 @@ document.querySelectorAll('[data-lab]').forEach(lab => {
       const a=x=>.09+.8*(1-exp(-6.7*x)), b=x=>.48+.22*(1-exp(-3.8*x))
       return ()=>{
         const x=time()/100
-        show(race(a,b,x,t('Quantum magic','Quantum magic'),t('Less at first','起初较少'),t('More at first','起初较多')),x<.001?t('The blue state starts ahead.','蓝线的初始值更高。'):a(x)<b(x)?t('Orange is catching up. Blue still leads.','橙线正在追赶，蓝线仍然领先。'):x<.63?t('Orange has overtaken blue. Each state is heading for its own plateau.','橙色已经反超。两条曲线正逐渐接近各自的稳定值。'):t('Orange levels off first and finishes higher. The finish lines are different.','橙色先趋于平稳，最终也更高。两者的终点不同。'),t('Schematic curves in relative units. Experimental traces from IBM processors are in the paper.','这里用示意曲线展示反超过程，IBM 处理器上的实测结果见论文。'))
+        show(race(a,b,x,t('Quantum magic','Quantum magic'),t('Less at first','起初较少'),t('More at first','起初较多')),x<.001?t('The blue state starts ahead.','蓝线的初始值更高。'):a(x)<b(x)?t('Orange is catching up. Blue still leads.','橙线正在追赶，蓝线仍然领先。'):x<.63?t('Orange has overtaken blue. Each state is heading for its own plateau.','橙线已经反超。两条曲线正逐渐接近各自的稳定值。'):t('Orange levels off first and finishes higher. The finish lines are different.','橙线先趋于平稳，最终的 magic 也更高。'),t('Schematic curves in relative units. Experimental traces from IBM processors are in the paper.','这里用示意曲线展示反超过程，IBM 处理器上的实测结果见论文。'))
       }
     },
     dipole(){
@@ -174,7 +174,7 @@ document.querySelectorAll('[data-lab]').forEach(lab => {
         const g=gain()/100
         const share=x=>1/(1+4*exp(-11*g*x))
         const a=x=>.95*((1-share(x))*exp(-1.9*x)+share(x)*exp(-6*x)), b=x=>.6*exp(-2.7*x)
-        show(race(a,b,1,t('Distance from symmetry','偏离对称性的程度'),t('Further at first','起点更远'),t('Closer at first','起点更近')),t('Mobile share at the end: ','演化结束时，活动范围较大的一组占比为 ')+pct(share(1))+(a(1)<b(1)?t('. Orange finishes closer despite starting further away.','。橙色起点更远，结束时却更接近对称状态。'):t('. Orange is still further away at the end.','。到最后，橙色依然离对称状态更远。')),t('Two illustrative decay channels with changing weights. These curves are a conceptual example.','两个弛豫通道的加权示意，用于说明机制。'))
+        show(race(a,b,1,t('Distance from symmetry','偏离对称性的程度'),t('Further at first','起点更远'),t('Closer at first','起点更近')),t('Mobile share at the end: ','演化结束时，弛豫较快的那组状态占 ')+pct(share(1))+(a(1)<b(1)?t('. Orange finishes closer despite starting further away.','。橙线起初更高，最后却更接近对称状态。'):t('. Orange is still further away at the end.','。演化结束时，橙线仍然更高，偏离对称状态也更多。')),t('Two illustrative decay channels with changing weights. These curves are a conceptual example.','橙线由一快一慢两个弛豫过程加权得到。曲线仅用于演示，纵轴越低，局部对称性恢复得越好。'))
       }
     },
     hsg(){
@@ -253,8 +253,8 @@ document.querySelectorAll('[data-lab]').forEach(lab => {
           s+=text(x,222,'+'+i,ink,23)
         }
         s+=text(159,295,(3**n).toLocaleString('en-US'),red,38)+text(439,295,2*n+1,blue,38)
-        s+=text(159,332,t('All histories','选择组合数'))+text(439,332,t('Distinct sums','总分的种数'))
-        show(s,t('Give each choice a score of 0, 1 or 2. After ','三种处理方式分别记 0、1、2 分。经过 ')+n+t(' crossings the sums run from 0 to ',' 处交叉，总分从 0 到 ')+2*n+t('. Many histories can reach the same sum.','。不同路径可以得到相同的总分。'),t('Counting analogy only. The three local replacements are shown above. Sums stand in for shared states, not polynomial values.','这里用相同的总分类比可以合并的状态。实际计算 Yamada 多项式时，要比较的是剩余图的连接关系。'))
+        s+=text(159,332,t('All histories','选法总数'))+text(439,332,t('Distinct sums','不同总分的个数'))
+        show(s,t('Give each choice a score of 0, 1 or 2. After ','三种处理方式分别记 0、1、2 分。经过 ')+n+t(' crossings the sums run from 0 to ',' 处交叉，总分从 0 到 ')+2*n+t('. Many histories can reach the same sum.','。不同路径可以得到相同的总分。'),t('Counting analogy only. The three local replacements are shown above. Sums stand in for shared states, not polynomial values.','总分只用于说明哪些计算可以合并。计算 Yamada 多项式时，要比较的是剩余图的连接关系。'))
       }
     },
     mitigate(){
@@ -287,7 +287,7 @@ document.querySelectorAll('[data-lab]').forEach(lab => {
         }
         s+=legend(t('Measured','测量'),t('Corrected','校正'),350)
         const slope=-sin(2*PI*a)
-        show(s,t('Slope per radian: reference ','以弧度为单位，参考曲线的斜率为 ')+slope.toFixed(2)+t(', measured ','，测量值 ')+(slope*.25).toFixed(2)+t(', corrected ','，校正值 ')+(slope*g).toFixed(2)+t('. A gain of 4 matches this particular reference.','。在此例中，增益为 4 时恰好恢复参照值。'),t('A cosine with its amplitude reduced to a quarter. The dashed curve is the ideal signal. The paper calibrates multiple features with regularization.','图中把余弦信号的振幅压缩到原来的四分之一。虚线为理想信号。论文使用带正则化的多特征校准方法。'))
+        show(s,t('Slope per radian: reference ','以弧度为单位，参考曲线的斜率为 ')+slope.toFixed(2)+t(', measured ','，测量值 ')+(slope*.25).toFixed(2)+t(', corrected ','，校正值 ')+(slope*g).toFixed(2)+t('. A gain of 4 matches this particular reference.','。在这个例子里，增益为 4 时，校正后的斜率与参考曲线一致。'),t('A cosine with its amplitude reduced to a quarter. The dashed curve is the ideal signal. The paper calibrates multiple features with regularization.','图中把余弦信号的振幅压缩到原来的四分之一。虚线为理想信号。论文使用带正则化的多特征校准方法。'))
       }
     },
     magicq(){
@@ -319,7 +319,7 @@ document.querySelectorAll('[data-lab]').forEach(lab => {
           for(let i=0;i<25;i++)for(const [a,b] of edges)if(active.has(a)||active.has(b)){active.add(a);active.add(b)}
           counts.push([...active].filter(x=>x<5).length)
           const point=i=>[54+48*(i%5)+q*300,76+49*Math.floor(i/5)]
-          let part=text(150+300*q,37,q?t('Weak','弱对称'):t('Strong','强对称'))
+          let part=text(150+300*q,37,q?t('Weak','弱对称性'):t('Strong','强对称性'))
           for(const [a,b] of edges)part+=edge(...point(a),...point(b),active.has(a)?blue:muted,4)
           part+=seq(25,i=>dot(...point(i),i===20?12:8,i===20?red:active.has(i)?blue:paper,active.has(i)?blue:muted,2))
           return part+text(150+300*q,329,wired?t('Wired','已接线'):t('Free','自由边界'),wired?blue:muted)
@@ -360,7 +360,7 @@ document.querySelectorAll('[data-lab]').forEach(lab => {
           }
         })
         p.forEach(([x,y],i)=>{s+=dot(x,y,i?6:10,i?ink:red,paper,2)})
-        show(s,t('Signed area ','有向面积为 ')+area+(area===best?t('. This reaches the best score among all six orders.','。这是六种排列里的最高分。'):t('. The best of the six orders reaches ','。六个顺序中的最高分为 ')+best+t('.','。')),t('Illustrative vectors (3, 0), (−1, 2), (−1, −1.5). Start at the orange dot and close along the dashed edge. Counterclockwise area is positive.','示例向量为 (3, 0)、(−1, 2)、(−1, −1.5)。从橙点出发，沿虚线闭合。逆时针面积为正。'))
+        show(s,t('Signed area ','有向面积为 ')+area+(area===best?t('. This reaches the best score among all six orders.','。这时的有向面积在六种排列中最大。'):t('. The best of the six orders reaches ','。六种排列中，有向面积最大为 ')+best+t('.','。')),t('Illustrative vectors (3, 0), (−1, 2), (−1, −1.5). Start at the orange dot and close along the dashed edge. Counterclockwise area is positive.','示例向量为 (3, 0)、(−1, 2)、(−1, −1.5)。从橙点出发，沿虚线回到起点。按逆时针方向围出的面积取正值。'))
       }
     },
     novel(){
@@ -389,19 +389,20 @@ document.querySelectorAll('[data-lab]').forEach(lab => {
           return text(53,y+19,j===d?t('Input','输入'):'L'+(d-j),muted,19)+seq(n,k=>rect(92+26*k,y,22,23,k<n-size?line:j&&k>=n-(w-1)?blue:red,4))
         })
         s+=legend(t('Required','需要计算'),t('Also feeds cache','也供缓存使用'),346)
-        show(s,t('Required positions including inputs: ','计入输入层，需要处理的位置数为 ')+count+' / '+(n*(d+1))+t('. Each layer below can add up to ','。每往下一层，窗口最多向左扩展 ')+(w-1)+t(' positions on the left.',' 个位置。'),t('Exact dependency widths for a toy local decoder with one final logit position. Blue rows feed keys and values for later steps. This count measures positions, not runtime.','各层注意力窗口等宽，只在最后一个位置预测下一个词元。蓝格还为后续解码提供键和值。位置数不能直接换算成运行时间。'))
+        show(s,t('Required positions including inputs: ','计入输入层，需要处理的位置数为 ')+count+' / '+(n*(d+1))+t('. Each layer below can add up to ','。每往下追溯一层，需要计算的范围最多向左扩展 ')+(w-1)+t(' positions on the left.',' 个位置。'),t('Exact dependency widths for a toy local decoder with one final logit position. Blue rows feed keys and values for later steps. This count measures positions, not runtime.','各层注意力窗口等宽，只在最后一个位置预测下一个词元。蓝格还为后续解码提供键和值。位置数不能直接换算成运行时间。'))
       }
     },
     power(){
-      const p=slider(t('Share of red','红球占比'),1,99,72,1,v=>v+'%')
+      // Thirds of a percent keep the 2:1 example and an even draw exact.
+      const p=slider(t('Share of red','红球占比'),3,297,200,1,v=>pct(v/300))
       return ()=>{
-        const x=p()/100
+        const x=p()/300
         const repeat=x*x+2*x*(1-x)*x,target=x*x/(x*x+(1-x)**2)
         const s=[x,repeat,target].map((v,i)=>{
           const y=41+109*i
           return text(40,y,[t('Original','原始分布'),t('First repeat','最先重复的颜色'),t('Exact square','平方后归一化')][i],ink,21,'start')+text(558,y,pct(v),ink,23,'end')+rect(40,y+17,520,38,blue,0)+rect(40,y+17,v*520,38,red,0)
         }).join('')
-        show(s,t('The gap is ','两者相差 ')+(abs(repeat-target)*100).toFixed(2)+t(' percentage points. Try a fair draw, then move just off center.',' 个百分点。试试五五开，再向一边稍微移动。'),t('Exact probabilities for two colors with independent draws. Orange marks the red-ball probability. The bottom bar gives the target, without running the sampler.','独立抽取两种颜色时的精确概率。橙色代表红球，最下面一行直接显示目标分布。'))
+        show(s,t('The gap is ','后两行的红球概率相差 ')+(abs(repeat-target)*100).toFixed(2)+t(' percentage points. Try a fair draw, then move just off center.',' 个百分点。试试把红球占比调到 50%，再把滑块向一侧挪一点。'),t('Exact probabilities for two colors with independent draws. Orange marks the red-ball probability. The bottom bar gives the target, without running the sampler.','每次抽球彼此独立。橙色部分表示红球的概率。图中直接用公式计算概率，最后一行是目标分布。'))
       }
     },
     router(){
@@ -431,7 +432,7 @@ document.querySelectorAll('[data-lab]').forEach(lab => {
           s+=rect(x,270-178*lo/limit,22,178*lo/limit,red,3)+rect(x+24,270-178*pr/limit,22,178*pr/limit,blue,3)+text(x+22,301,j+1,muted,20)
         }
         s+=text(300,48,t('Switch loss  ','Switch 损失  ')+loss.toFixed(3),ink,31)
-        show(s+legend(t('Job share','任务占比'),t('Mean probability','平均概率'),353),t('Idle experts: ','闲置专家数为 ')+unused+(loss<1?t('. The loss beats the balanced score of 1 even though some experts get no work.','。有些专家从未被选中，损失却低于均匀分配时的 1。'):n===8?t('. Every expert gets an eighth of the jobs.','。每人分得八分之一的任务。'):t('. Try assigning work to four experts.','。试试只让四位专家处理任务。')),t('Eight experts, top-one routing. Active experts split jobs evenly. The chosen expert gets just over an equal share with the idle ones. Bars rescale with the largest share.','八位专家，每次只选一位。活跃专家均分任务。每次路由时，入选专家的概率略高于每位闲置专家。纵轴按当前最大占比缩放。'))
+        show(s+legend(t('Job share','任务占比'),t('Mean probability','平均概率'),353),t('Idle experts: ','闲置专家数为 ')+unused+(loss<1?t('. The loss beats the balanced score of 1 even though some experts get no work.','。有些专家从未被选中，损失却低于均匀分配时的 1。'):n===8?t('. Every expert gets an eighth of the jobs.','。每位专家分得八分之一的任务。'):t('. Try assigning work to four experts.','。试试只让四位专家处理任务。')),t('Eight experts, top-one routing. Active experts split jobs evenly. The chosen expert gets just over an equal share with the idle ones. Bars rescale with the largest share.','八位专家，每次只选一位。活跃专家均分任务。每次路由时，入选专家的概率略高于每位闲置专家。纵轴按当前最大占比缩放。'))
       }
     }
   }

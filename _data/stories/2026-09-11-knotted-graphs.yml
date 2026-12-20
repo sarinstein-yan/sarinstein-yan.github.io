@@ -22,7 +22,7 @@ en:
   prediction: >-
     The measurable quantity is the phase offset of each oscillating contribution to the magnetization. Curvature and spin also shift it. Along c, the inner signal is close to vanishing, so different models can give opposite signs. At a tilt of 6.5°, all three calculations predict an outer-minus-inner offset of +π/2 in the leading approximation. Equal Berry phases would give −π/2. That is a prediction an experiment can test.
   start: >-
-    The arXiv link opens the earlier public version. Look for the construction of the knotted graph from the Fermi volume. The TiB₂ phase prediction above comes from the revised manuscript.
+    Start with the figures that trace a knotted graph inside the Fermi sea. As the energy rises and a new neck opens, which parts of the graph does the new edge connect?
 zh:
   topic: 凝聚态物理
   title: 金属里的结，能用磁场测出来吗？
@@ -45,4 +45,4 @@ zh:
   prediction: >-
     实验能测的是磁化强度中两个振荡分量的相位。除了 Berry 相位，轨道曲率和自旋也会影响读数。磁场沿 c 轴时，内轨道的信号接近消失，模型之间甚至对相位差的正负都没有一致结论。向 a 轴偏转 6.5° 后，在首阶近似下，三种计算都预言外轨道与内轨道的振荡相位之差为 +π/2。如果两条轨道的 Berry 相位相同，结果就会变成 −π/2。这个差别可以用实验检验。
   start: >-
-    下方 arXiv 链接指向较早的公开版本。可以先看文中如何从费米海提取纽结图。上面关于 TiB₂ 振荡相位的预测来自修订稿。
+    先看论文里如何从费米海提取纽结图。随着能量升高，费米面上出现一个新的颈部。试着找一找，骨架上多出的那条边连接了哪两处？
