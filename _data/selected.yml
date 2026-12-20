@@ -48,7 +48,7 @@
     en: The balls represent probability weights. Two red to one blue on the left become four red to one blue after squaring and normalizing.
     zh: 球的个数代表概率权重。左盘有两红一蓝，概率平方后再归一化，权重就变成了右盘的四红一蓝。
 - slug: 2026-10-06-magic-mpemba
-  name: Magic Mpemba Effect
+  name: Mpemba Effect in Quantum Magic
   topic:
     en: Quantum Information
     zh: 量子信息
