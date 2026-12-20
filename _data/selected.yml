@@ -4,16 +4,13 @@
   topic:
     en: Mechanistic Interpretability
     zh: 机制可解释性
-  figure: Fig. 1d
+  # The story’s key analogy for the unrelated match in Fig. 1.
   teaser:
-    en: One irrelevant fact nearly doubled how often the models followed a wrong hint. How did it redirect their attention?
-    zh: 一条无关的真消息，让模型听信错误提示的比例几乎翻倍。它是怎样引开模型的注意力的？
+    en: Ada’s key is blue, but a note says it’s red. Why does Ben’s red key make the note more convincing to an AI?
+    zh: 小安拿的是蓝钥匙，便条却说是红的。为什么小林手里的红钥匙会让模型更相信这张便条？
   alt:
-    en: Across eight models, the mean rate of following the wrong hint rises from 27.4% to 54.8% when an irrelevant record matches it.
-    zh: 在八个模型中，加入一条碰巧符合错误提示的无关记录后，模型听信错误提示的平均比例从 27.4% 升至 54.8%。
-  # Fig. 1d, same eight models in the two conditions, 4,096 pairs per model.
-  # Counts are kept in pairs so model-to-model variation remains visible.
-  pairs: [[1032, 2962], [0, 0], [2116, 3877], [2425, 3920], [0, 1], [1170, 3266], [2, 3], [2245, 3928]]
+    en: An eye singles out Ben’s red key in a beam of light. Ada’s blue key lies in the shadows.
+    zh: 一束光从眼睛投向小林的红钥匙，小安的蓝钥匙却留在暗处。
 - slug: 2025-06-hsg12m
   name: HSG-12M
   topic:
@@ -43,44 +40,35 @@
   topic:
     en: Probabilistic Methods
     zh: 概率方法
-  figure: Fig. 1 (right)
+  # The two-color example in the story. Counts encode weights, not a sequence of draws.
   teaser:
-    en: Can you sample in proportion to squared probabilities without knowing them? The orange bars show where a tempting shortcut goes wrong.
-    zh: 不知道原概率，能按概率的平方抽样吗？橙色柱子揭示了选取最先重复结果的偏差。
+    en: A machine dispenses red and blue balls. Can you square the odds, turning 2 to 1 into 4 to 1, without knowing them in advance?
+    zh: 只看每次抽到的颜色，能让红蓝球的概率比恰好变成原来的平方，比如从 2 比 1 变成 4 比 1 吗？
   alt:
-    en: For four outcomes with probabilities 1/2, 1/4, 1/8, 1/8, the first repeat and the normalized square give different output distributions.
-    zh: 四种结果的概率依次为 1/2、1/4、1/8、1/8。取最先重复的结果与将概率平方再归一化，得到的分布不同。
-  # Analytic probabilities from Fig. 1, target (denominator 22), first collision (1024).
-  probabilities: [[16, 656], [4, 226], [1, 71], [1, 71]]
+    en: The balls represent probability weights. Two red to one blue on the left become four red to one blue after squaring and normalizing.
+    zh: 球的个数代表概率权重。左盘有两红一蓝，概率平方后再归一化，权重就变成了右盘的四红一蓝。
 - slug: 2026-10-06-magic-mpemba
   name: Magic Mpemba Effect
   topic:
     en: Quantum Information
     zh: 量子信息
-  figure: Fig. 3a
+  # Centerlines follow Fig. 3a, localized TFS, noiseless, periods 0–7.
+  # Blue 0.25π and orange 0.50π. The filaments are decorative.
   teaser:
-    en: In a simulation of ten spins, the green curve starts with zero magic and overtakes both rivals. What lets it pull ahead?
-    zh: 在十个自旋的模拟中，绿线代表的量子态起初没有 magic。它是怎样接连超过另外两种量子态的？
+    en: One quantum state starts with no magic. Just a few cycles later, it has more than its rival. What lets it pull ahead?
+    zh: 起初没有 magic 的量子态，为什么只用几个周期就能后来居上？
   alt:
-    en: Noiseless predictions for ten localized spins. The state starting with zero magic overtakes both other states.
-    zh: 十个自旋在局域化条件下的无噪声理论曲线。起初 magic 为零的量子态先后超过另两种量子态。
-  # Fig. 3a, localized TFS, noiseless curves digitized at Floquet periods 0–7.
-  series:
-    - angle: 0.25π
-      values: [4.15037, 4.75854, 4.44828, 4.72689, 4.87779, 4.99431, 4.99392, 5.073]
-    - angle: 0.35π
-      values: [2.57782, 4.67538, 4.70631, 5.31433, 5.72888, 6.12445, 6.10925, 6.14579]
-    - angle: 0.50π
-      values: [0, 3.04435, 4.01302, 4.81169, 6.18954, 6.68612, 6.73335, 6.7732]
+    en: Two light trails trace a noiseless simulation of ten spins. The orange trail starts at zero magic and overtakes the blue one between cycles two and three.
+    zh: 两条光带描绘了十个自旋的无噪声模拟结果。橙线从零出发，第二个周期结束时还落后于蓝线，到了第三个周期末就反超了。
 - slug: 2026-12-17-switch-routing
   name: Switch Load Balancing
   topic:
     en: Optimization
     zh: 优化
-  figure: Fig. 1b
+  # Fig. 1a, eight experts, top-1 assignments only. Each of four winners gets 1/4.
   teaser:
-    en: Split the work evenly among three experts and the loss is 1. Leave one idle and it can approach 0.75. What does the metric miss?
-    zh: 三位专家均分任务，负载均衡损失是 1。让其中一位闲着，损失却能逼近 0.75。这个指标漏掉了什么？
+    en: Half the experts sit idle. How can the load balancing loss be lower than when all eight share the work equally?
+    zh: 八位专家平分任务，负载均衡损失是 1。让其中四位闲着，这个值为什么反而可能更低？
   alt:
-    en: For three experts, the orange surface has its minimum of 1 at the center. The blue lower envelope reaches 0.75 at each edge midpoint, where one expert is idle.
-    zh: 橙色曲面在中心取得最小值 1。蓝色曲面在三条边的中点降至 0.75，此时恰有一位专家闲置。
+    en: Each token goes to one expert. Four of eight modules receive five tokens each. The other four receive none, even though the router can give them high probabilities.
+    zh: 每个词元只交给一位专家。八个模块中，亮起的四个各收到五个词元，另外四个即使路由概率很高，也没有收到任何词元。
