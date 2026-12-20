@@ -1,0 +1,40 @@
+lab: life
+field: physics
+en:
+  topic: >-
+    Complex systems
+  title: >-
+    What if a cell could be half alive?
+  dek: >-
+    Give every square on a grid a shade between empty and full. A tiny change in how fast it responds can reorganize an entire neighborhood.
+  prompt: >-
+    Choose an update strength, then advance the grid. Reset to compare the same starting pattern.
+  lead: >-
+    In Conway’s original cellular automaton a cell lives or dies according to its eight neighbors. Suppose it can also fade or brighten gradually. Its neighbors now contribute fractions to the local total, so a trace of yesterday’s pattern can change what happens tomorrow.
+  subhead: >-
+    One rule, three kinds of motion
+  result: >-
+    In the logistic version, a single number sets the fraction of each change that takes effect. At full strength, a binary starting grid follows Conway’s rule. Turn the strength down and the same deterministic recipe produces a much richer range of patterns.
+  outlook: >-
+    In large simulations we found sparse patterns that settle, sparse patterns that keep moving, and a dense active regime. The paper follows two distinct transitions between them and asks why clusters near a transition can appear at so many sizes.
+  start: >-
+    Use Figure 2 to compare the three long-run patterns. Look at the empty regions as well as the active ones.
+zh:
+  topic: >-
+    复杂系统
+  title: >-
+    如果一个格子可以只活一半呢？
+  dek: >-
+    让每个格子在黑与白之间多出一片灰色。只改一点反应速度，整片街区的命运就可能改变。
+  prompt: >-
+    调节更新强度，推进几代，再重置，用相同的初始图案比较。
+  lead: >-
+    在康威的生命游戏里，一个格子的生死取决于周围八个邻居。现在让它逐渐变亮或变暗。半亮的邻居也能贡献半份影响，于是昨天残留的一点痕迹，就可能改变明天的图案。
+  subhead: >-
+    一条规则，三种动态
+  result: >-
+    在这个连续版本中，一个参数决定每次变化能完成多少。强度开到最大，从黑白初始状态出发，就能找回康威原来的规则。把强度调低，同样确定的更新方式却能产生更丰富的图案。
+  outlook: >-
+    在大规模模拟中，我们找到了稀疏而静止、稀疏而活跃、稠密而活跃的三种状态。论文追踪了它们之间两次性质不同的转变，也解释了为什么临界附近会同时出现大大小小的团簇。
+  start: >-
+    对比图 2 的三种长期图案。除了活跃的格子，也看看空白部分如何连成片。

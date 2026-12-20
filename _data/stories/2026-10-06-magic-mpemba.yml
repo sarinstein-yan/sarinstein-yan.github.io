@@ -1,0 +1,40 @@
+lab: magic
+field: quantum
+en:
+  topic: >-
+    Quantum information
+  title: >-
+    Can the one that starts behind finish first?
+  dek: >-
+    In a quantum race, the state that starts with less of a resource called magic can overtake its rival and settle sooner.
+  prompt: >-
+    Scrub through time. Look for the crossing, then check which curve levels off first.
+  lead: >-
+    There is a set of quantum operations whose effects a classical computer can track efficiently. Quantum physicists use the word “magic” to describe a resource that lets a system go beyond that set. What happens if we prepare two states with different amounts and let them evolve?
+  subhead: >-
+    An unlikely way to get ahead
+  result: >-
+    In a localized system, particles have little room to travel. But interactions can still scramble the timing of their quantum waves. This dephasing can reverse the order of the two states. The one starting with less magic can end with more, and approach its own plateau earlier.
+  outlook: >-
+    We worked out the mechanism in a model of localized spins, simulated spin chains and observed the reversal on IBM quantum processors. Look for the comparison with the regime where particles spread more freely. There, the choice of starting pattern matters.
+  start: >-
+    Find the ten-qubit experiment in Figure 3. Which features of the crossing survive on a real processor?
+zh:
+  topic: >-
+    量子信息
+  title: >-
+    起步落后，反而先冲线？
+  dek: >-
+    两种量子态比一比谁先稳定下来。起初拥有较少量子“魔力”的那一个，可能在途中反超，最后还积累了更多魔力。
+  prompt: >-
+    拖动时间轴，找到两条线交叉的时刻，再看哪一条先进入平台。
+  lead: >-
+    有一类量子操作，经典计算机就能高效地追踪它们的效果。量子物理学家把帮助系统走出这一范围的资源叫作“魔力”。如果让两个初始魔力不同的量子态自由演化，会发生什么？
+  subhead: >-
+    粒子走不远，节奏却能打乱
+  result: >-
+    在局域化系统中，粒子的活动范围很有限。即便如此，相互作用仍然可以打乱量子波之间的相对节奏。这样的退相位能让两种状态的魔力排序翻转。起初魔力较少的一方，最后可以积累更多，也更早接近自己的平台。
+  outlook: >-
+    我们在局域化自旋模型中分析了这个机制，进行了自旋链数值模拟，并在 IBM 量子处理器上观察到反超。读原文时，可以留意粒子能更自由扩散时的对照实验。在那里，初始排列会影响反超能否出现。
+  start: >-
+    看图 3 的十量子比特实验。换成真实处理器后，反超的哪些特征还看得见？

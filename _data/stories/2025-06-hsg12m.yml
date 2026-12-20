@@ -1,0 +1,40 @@
+lab: hsg
+field: physics
+en:
+  topic: >-
+    Physics & AI
+  title: >-
+    What disappears when you straighten a line?
+  dek: >-
+    Two roads can connect the same cities and still take you through very different terrain. The same problem turns up in the energy map of a crystal.
+  prompt: >-
+    Switch between three maps of the same spectrum. How many routes survive each step?
+  lead: >-
+    In a certain class of crystals, allowed energies trace curves in a plane. The curves can fork, meet and wind back to a point they have visited before. It looks like a street map, except that both coordinates describe energy.
+  subhead: >-
+    The road matters as much as the junction
+  result: >-
+    Turning each junction into a dot and each connection into a line is a convenient way to give this map to a computer. A simple graph collapses parallel routes. Even a list that counts every route can still lose its bends. A spatial multigraph keeps both pieces of information.
+  outlook: >-
+    Our Poly2Graph pipeline turns calculated spectra into these maps automatically. HSG-12M contains 11.6 million static graphs and 5.1 million dynamic ones. In the benchmarks, look for what happens when a learning algorithm has to use the shapes of the routes themselves.
+  start: >-
+    Follow Figure 2 from one end to the other to see how Poly2Graph turns an equation into a network.
+zh:
+  topic: >-
+    物理与人工智能
+  title: >-
+    把曲线拉直，会丢掉什么？
+  dek: >-
+    同样的起点和终点，沿途风景可以完全不同。晶体的能谱里也有这样的岔路。
+  prompt: >-
+    在同一张能谱的三种画法之间切换。每一步还剩几条路？
+  lead: >-
+    在一类晶体中，允许出现的能量在平面上画出许多曲线。它们会分岔、汇合，有时还会绕回原点。乍看像一张街道地图，只不过两个坐标都描述能量。
+  subhead: >-
+    路口重要，路本身也重要
+  result: >-
+    给每个路口画一个点，再连上相邻的点，计算机就能处理这张图了。但简单图会把相同路口间的几条路合并。即使记下有几条路，也可能丢掉沿途的弯折。空间多重图把数量和形状一起保留下来。
+  outlook: >-
+    我们开发了 Poly2Graph，把计算得到的能谱自动变成这样的地图。HSG-12M 收录了 1160 万个静态图和 510 万个动态图。读论文里的测试结果时，可以看看当任务必须用到道路的形状，学习算法会遇到什么困难。
+  start: >-
+    沿着图 2 从头看到尾，看看 Poly2Graph 怎样把一个方程变成一张网络。

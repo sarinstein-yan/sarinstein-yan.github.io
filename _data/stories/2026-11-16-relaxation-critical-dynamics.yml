@@ -1,0 +1,40 @@
+lab: boundary
+field: quantum
+en:
+  topic: >-
+    Quantum dynamics
+  title: >-
+    How long does a quantum system remember its start?
+  dek: >-
+    Two snapshots can look alike even when the systems have very different memories. The difference appears when we look back to the first frame.
+  prompt: >-
+    Choose the initial wiring. Compare which points in the top row can reach the marked starting point below.
+  lead: >-
+    Imagine ink spreading along the open edges of a grid. If we join all the points along its bottom edge with a wire, the ink has many more routes to the top. In a particular monitored quantum circuit, that bottom edge plays the role of the initial state.
+  subhead: >-
+    Two kinds of memory
+  result: >-
+    The circuit maps to two nested connectivity problems, one for each way of tracking symmetry. A special mixed state wires the starting edge for the strong-symmetry diagnostic alone. No pure initial state gives this combination in the model.
+  outlook: >-
+    The way a signal fades depends both on how it began and on when you observe it. Comparing two points in a single frame can miss the first contribution. The paper connects this distinction to how quickly a stored bit becomes hard to recover.
+  start: >-
+    Study the two networks in Figure 1. Which connections survive when you switch between the two ways of measuring order?
+zh:
+  topic: >-
+    量子动力学
+  title: >-
+    一个量子系统能记住起点多久？
+  dek: >-
+    两张快照看起来很像，系统对过去的记忆却可能截然不同。把镜头拉回第一帧，差别才会显现。
+  prompt: >-
+    改变初始接线，观察顶行哪些点能沿着通路回到底部标记的起点。
+  lead: >-
+    想象墨水沿着格子里开放的边扩散。如果用一根线把底边的点全部接起来，墨水到达顶端的选择就多了。在一种受到监测的量子线路中，这条底边正好对应初始状态。
+  subhead: >-
+    两种不同的记忆
+  result: >-
+    这个量子线路可以精确地映射成两个彼此嵌套的连通问题，分别追踪两种对称性。一个特殊的混合态只给强对称性对应的起始边界接线。在这个模型里，任何纯态都做不到这种组合。
+  outlook: >-
+    信号衰减的速度，既取决于它如何开始，也取决于何时观察。只比较同一帧里的两个点，就可能漏掉来自起点的贡献。原文把这一差别与一个存储的信息位要过多久才难以恢复联系起来。
+  start: >-
+    观察图 1 的两张网络。切换衡量有序程度的方式时，哪些连接仍然存在？

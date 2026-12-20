@@ -1,0 +1,40 @@
+lab: line
+field: ai
+en:
+  topic: >-
+    Graph learning
+  title: >-
+    What if roads became cities?
+  dek: >-
+    To teach a machine how to recognize a crystal’s energy map, we let it see a second map in which every road becomes a dot.
+  prompt: >-
+    Select a road. Compare its neighbors in the original map and in the map of roads.
+  lead: >-
+    Imagine giving directions through an unfamiliar town. One description tells you which junctions are connected. Another tells you which roads you can turn onto without taking an intermediate road. The two views make different patterns easy to spot.
+  subhead: >-
+    A second view for the machine
+  result: >-
+    In a line graph, each original edge becomes a node. Two new nodes are joined if their roads share a junction. A three-way junction in the original map becomes a triangle, a pattern a network can inspect directly.
+  outlook: >-
+    We first extracted graphs from non-Hermitian energy spectra. Our GnLTransformer then processed each graph alongside its line graph. On our spectral classification dataset, it classified over 99% of examples correctly. The model comparisons in the paper probe what the second view adds.
+  start: >-
+    Look at Figure 1 and try grouping the spectra by eye before you read how the classifier works.
+zh:
+  topic: >-
+    图学习
+  title: >-
+    要是把道路画成城市呢？
+  dek: >-
+    为了教机器认出晶体能谱的形状，我们给它看了第二张地图。在那里，每条路都变成了一个点。
+  prompt: >-
+    选一条路，对照两张图，找出能从这条路直接转入的其他道路。
+  lead: >-
+    给第一次来的人指路，可以说清哪些路口相连，也可以告诉他从一条路能直接拐上哪几条路。两种讲法，突出的规律各不相同。
+  subhead: >-
+    给机器换个视角
+  result: >-
+    第二张地图叫作线图。原图中的每条边变成一个点，两条路只要共用一个路口，就在新图上相连。于是，原图里一处三岔路口，在线图里就变成一个清晰的三角形。
+  outlook: >-
+    我们先从非厄米能谱中提取图，再让 GnLTransformer 同时处理原图和线图。在我们的能谱分类数据集上，分类准确率超过了 99%。原文通过不同模型的对比，检验了第二个视角究竟带来了什么。
+  start: >-
+    读分类器的原理之前，先试着凭肉眼给图 1 中的能谱分组。

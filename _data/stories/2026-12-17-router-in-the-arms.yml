@@ -1,0 +1,40 @@
+lab: router
+field: ai
+en:
+  topic: >-
+    Language models
+  title: >-
+    When should an AI take advice?
+  dek: >-
+    Two editors are helping write one answer. If they both suggest the same word, does the writer need to stop and listen?
+  prompt: >-
+    Change how far apart the editors stand. Then change which one you favor. Watch what happens to the disagreement score.
+  lead: >-
+    One editor prefers brevity. Another wants more explanation. They might both expect the next word to be “the”. Later, one wants to stop while the other wants to add an example. That second moment is where a preference can make a real difference.
+  subhead: >-
+    Separate when from which way
+  result: >-
+    Our editors stand in for reward models that assign probabilities to possible next tokens. We measure how far apart their distributions are. A larger disagreement flags a potential fork. The reader’s preferences supply a direction, while the rank of the disagreement helps set the size of the intervention.
+  outlook: >-
+    The method uses information already produced by the reward models. In the paper, see how closely these local forks track differences in the finished answer and how guidance works without training a separate router.
+  start: >-
+    In Figure 2, look for moments when the reward models disagree and compare them with the base model’s own uncertainty.
+zh:
+  topic: >-
+    语言模型
+  title: >-
+    AI 什么时候该听取建议？
+  dek: >-
+    两位编辑在帮忙写同一个答案。如果他们连下一个词都想得一样，作者还需要停下来问吗？
+  prompt: >-
+    先拉开两位编辑的意见，再改变你偏向哪一位。留意分歧分数会不会跟着偏好走。
+  lead: >-
+    一位编辑喜欢简短，另一位希望讲得详细。他们可能都觉得下一个字该写“的”。再往后，一位想收笔，另一位却想再举个例子。读者的偏好在这个岔路口才更有机会改变结局。
+  subhead: >-
+    什么时候介入，往哪边走
+  result: >-
+    两位编辑代表给下一个词元分配概率的奖励模型。我们衡量它们的概率分布相差多远，分歧越大，越可能碰上了岔路口。用户偏好给出方向，而分歧在校准样本中的相对排名帮助决定介入的力度。
+  outlook: >-
+    这套方法直接利用奖励模型已经给出的信息。原文检验了局部岔路与完整回答的差异有多大关联，也展示了无需额外训练一个路由器，如何在生成时进行引导。
+  start: >-
+    在图 2 找到奖励模型分歧最大的时刻，再与基础模型自身的不确定性对照。

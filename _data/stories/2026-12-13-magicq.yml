@@ -1,0 +1,40 @@
+lab: magicq
+field: quantum
+en:
+  topic: >-
+    Scientific software
+  title: >-
+    How much magic fits in one qubit?
+  dek: >-
+    Rotate a single quantum state and watch a resource appear, peak and vanish. Now imagine doing the accounting for a whole material.
+  prompt: >-
+    Rotate the state from the X axis toward Y. Where is the magic largest along this arc?
+  lead: >-
+    Some quantum states are friendly to classical simulation. Physicists call these stabilizer states. For a pure qubit, they sit at the tips of three perpendicular axes on a sphere. A point halfway between two tips can have a very different computational character.
+  subhead: >-
+    The price of keeping track
+  result: >-
+    Here we follow a circle around the equator and calculate a measure called the second stabilizer Rényi entropy. It vanishes on the axes. As the number of qubits grows, even listing all the numbers that describe a state can overwhelm a computer.
+  outlook: >-
+    MagicQ collects several ways to quantify magic for pure and mixed states. When a state has a compact tensor-network representation, the library can work directly on that structure. The examples in the paper follow magic as it spreads through chains of spins.
+  start: >-
+    Figure 2 puts the circle back on a sphere. Look for the six points where the axes meet its surface.
+zh:
+  topic: >-
+    科学软件
+  title: >-
+    一个量子比特能装多少魔力？
+  dek: >-
+    转动一个量子态，看一种计算资源出现、升高，又消失。要是给整块材料算这笔账呢？
+  prompt: >-
+    让量子态从 X 轴转向 Y 轴。沿着这段圆弧，哪里魔力最大？
+  lead: >-
+    有一类量子态对经典模拟很友好，物理学家把它们叫作稳定子态。对单个纯态量子比特来说，它们位于球面上三条相互垂直的轴的端点。走到两个端点之间，计算性质就可能很不一样。
+  subhead: >-
+    给魔力记账的代价
+  result: >-
+    这里沿着赤道走一段，计算一种叫二阶稳定子 Rényi 熵的量。到达坐标轴时，它恰好消失。随着量子比特数增加，光是列出描述一个状态的全部数字，就可能让计算机吃不消。
+  outlook: >-
+    MagicQ 把多种计算纯态和混合态魔力的方法放在一起。当一个状态可以紧凑地写成张量网络时，程序可以直接利用这种结构。论文里的例子还追踪了魔力怎样在一条自旋链上传播。
+  start: >-
+    图 2 把圆放回球面上。找找三条坐标轴与球面相交的六个点。

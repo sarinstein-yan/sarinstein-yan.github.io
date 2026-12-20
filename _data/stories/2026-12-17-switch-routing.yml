@@ -1,0 +1,40 @@
+lab: switch
+field: ai
+en:
+  topic: >-
+    Machine learning
+  title: >-
+    Why does a team score better with half its members idle?
+  dek: >-
+    A score meant to spread work evenly can reward a system for sending every task to just a few experts.
+  prompt: >-
+    Choose how many of eight experts get work. Compare the actual assignments with the average probability offered to each expert.
+  lead: >-
+    In a mixture-of-experts model, a router assigns each token to a specialist. Before it chooses, it produces a list of probabilities. The highest one wins the job. A specialist can come second every single time and still do no work.
+  subhead: >-
+    The gap between a vote and a job
+  result: >-
+    The Switch balancing loss combines each expert’s actual share of jobs with its average probability. Spread the probabilities over the eventual winner and all the idle specialists. Each winner can now get plenty of work with very little average probability, pulling the score below the evenly balanced value of one.
+  outlook: >-
+    The paper proves the sharp lower limit for top-one routing and identifies the workloads that approach it. We also found scores below one in released models. The score alone cannot tell you whether every specialist was used.
+  start: >-
+    Figure 1 uses eight experts too. Check which ones get probability even when no tokens arrive.
+zh:
+  topic: >-
+    机器学习
+  title: >-
+    半数人闲着，团队评分反而更好？
+  dek: >-
+    一个本来希望大家均分工作的分数，有时会奖励把任务都交给少数人的做法。
+  prompt: >-
+    改变八位专家中真正接单的人数，对比实际工作量和每个人平均拿到的候选概率。
+  lead: >-
+    混合专家模型像一个分派任务的团队。路由器先给每位专家一个概率，然后把任务交给概率最高的人。一个人完全可能次次都是第二名，最后却一单也没接到。
+  subhead: >-
+    有多少票，接多少活
+  result: >-
+    Switch 负载均衡损失把每位专家实际接单的比例与平均候选概率相乘，再汇总起来。让赢家和所有闲着的人几乎平分候选概率，赢家只多拿一点点，就可能以很低的平均概率接走大量任务。分数也随之降到均匀分配时的 1 以下。
+  outlook: >-
+    论文证明了每次只选一位专家时，这个分数究竟能低到哪里，以及哪些负载分配能逼近下限。我们在已发布的模型中也观察到低于 1 的分数。要知道专家有没有真正干活，还得看看派单记录。
+  start: >-
+    图 1 也用了八位专家。留意哪些专家明明没有收到词元，却分到了候选概率。

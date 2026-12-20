@@ -1,0 +1,40 @@
+lab: novel
+field: math
+en:
+  topic: >-
+    Search & ranking
+  title: >-
+    How many beach photos are enough?
+  dek: >-
+    A search for a holiday could return six beautiful beaches. At what point would you rather see a museum?
+  prompt: >-
+    Turn up the penalty for repeating a topic. See which results earn the first four slots.
+  lead: >-
+    A result can be relevant and still add very little to a list. To score a search engine for variety, we need a benchmark. What is the best list anyone could assemble from this particular set of results?
+  subhead: >-
+    Sorting the next useful thing
+  result: >-
+    Imagine that each result covers one interest. Within each interest, put the best items first. Then discount each successive item for repeating the topic. Each list now offers a sequence of shrinking rewards. Take the largest available reward, advance that list, and repeat.
+  outlook: >-
+    For the novelty metrics in our paper, the right transformation makes this merge exact under the single-interest condition. Let one result cover several interests and the problem changes sharply. The paper shows how to bound the gap between a proposed ranking and the best possible score.
+  start: >-
+    Compare Figures 1 and 2. What breaks when one search result belongs to several topics?
+zh:
+  topic: >-
+    搜索与排序
+  title: >-
+    看几张海滩才算够？
+  dek: >-
+    搜索度假攻略，排在前面的六张海滩照都很漂亮。看到第几张，你会更想看一座博物馆？
+  prompt: >-
+    调高同一主题重复出现的代价，看看哪些结果能排进前四。
+  lead: >-
+    一条搜索结果即便切题，放进列表后也可能没带来多少新东西。要给搜索引擎的多样性打分，得先有个参照。这批结果能组成的最佳列表是什么样？
+  subhead: >-
+    排出下一条最有用的结果
+  result: >-
+    假设每条结果只对应一种兴趣。把同一类里的好内容排在前面，再给后续重复的内容打折。每一类就形成了一串逐渐缩小的收益。每次挑出当前最高的一项，再让这一类的下一项补上来。
+  outlook: >-
+    对于论文研究的新颖性指标，只要每条结果只对应一种兴趣，选对分数变换，这样合并就能得到精确的最优排序。一旦一条结果能满足多种兴趣，难度就会骤增。原文还给出了估计现有排序离最优分数有多远的方法。
+  start: >-
+    对照图 1 和图 2。一条结果同时属于多个主题，原来的合并方法会在哪里卡住？

@@ -1,0 +1,50 @@
+---
+layout: folio
+---
+{% include lang.html %}
+{% assign key = page.permalink | split: '/' | last %}
+{% assign entry = site.data.stories[key] %}
+{% assign copy = entry[lang] %}
+{% if zh %}{% assign post = site.publications | where: "permalink", page.translation_url | first %}{% else %}{% assign post = page %}{% endif %}
+<article class="report">
+  {% if copy %}
+  <header class="headline">
+    <div class="tag"><a href="{{ home }}publications/">{% if zh %}论文导读{% else %}Research{% endif %}</a><span>/</span>{{ copy.topic }}<span>/</span><a href="#paper">{% if zh %}论文信息{% else %}Paper details{% endif %}</a></div>
+    <h1>{{ copy.title }}</h1>
+    <p>{{ copy.dek }}</p>
+  </header>
+  <section class="lab" data-lab="{{ entry.lab }}" aria-label="{% if zh %}互动演示{% else %}Interactive demonstration{% endif %}" hidden>
+    <div class="visual"></div>
+    <div class="console">
+      <div class="tag">{% if zh %}动手试一试{% else %}Try it{% endif %}</div>
+      <h2>{{ copy.prompt }}</h2>
+      <div class="controls"></div>
+      <p class="output" aria-live="polite" aria-atomic="true"></p>
+      <button class="reset" type="button">{% if zh %}重置{% else %}Reset{% endif %}</button>
+    </div>
+  </section>
+  <div class="labnote" hidden></div>
+  <script src="/assets/folio/labs.js" defer></script>
+  <div class="prose">
+    <p>{{ copy.lead }}</p>
+    <h2>{{ copy.subhead }}</h2>
+    <p>{{ copy.result }}</p>
+    <p>{{ copy.outlook }}</p>
+  </div>
+  {% endif %}
+  {% if copy.start %}<aside class="reading-tip">{% include glyph.html name="book" %}<p>{{ copy.start }}</p></aside>{% endif %}
+  <div class="source" id="paper">
+    <div class="eyebrow">{% if zh %}论文原文{% else %}The paper{% endif %}</div>
+    {% include publication-card.html detail=true %}
+    {% if post.authors_display contains '<sup>' %}<p class="pub-legend">
+    {% if post.authors_display contains '*' %}<sup>*</sup> {% if zh %}共同贡献{% else %}Equal contribution{% endif %}{% endif %}
+    {% if post.authors_display contains '†' %} &nbsp;<sup>†</sup> {% if zh %}通讯作者{% else %}Corresponding author(s){% endif %}{% endif %}</p>{% endif %}
+  </div>
+</article>
+{% assign ordered = site.publications | sort: "display_order" %}
+{% assign next = ordered[post.display_order] | default: ordered.first %}
+{% assign nextkey = next.permalink | split: '/' | last %}
+<div class="next">
+  <a href="{{ home }}publications/">{% if zh %}全部论文{% else %}All publications{% endif %}</a>
+  <a href="{{ home }}publication/{{ nextkey }}{% if zh %}/{% endif %}"><span class="tag">{% if zh %}下一篇{% else %}Up next{% endif %}</span>{{ site.data.stories[nextkey][lang].title | default: next.title | escape }}</a>
+</div>

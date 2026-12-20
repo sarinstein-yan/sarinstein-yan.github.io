@@ -31,12 +31,24 @@ author:
   interests:
     - en: AI + Physics
       zh: 人工智能与物理
+      detail:
+        en: The science of AI, neural network interpretability and graph representation learning.
+        zh: 人工智能的基础机理、神经网络可解释性和图表示学习。
     - en: Quantum Information Science
       zh: 量子信息科学
+      detail:
+        en: Quantum simulation, quantum machine learning and error mitigation.
+        zh: 量子模拟、量子机器学习和量子误差缓解。
     - en: Topological Non-Hermitian Physics
       zh: 拓扑非厄米物理
+      detail:
+        en: Topological phenomena in non-Hermitian systems.
+        zh: 非厄米系统中涌现的新颖拓扑现象。
     - en: Complex Systems and Nonlinear Dynamics
       zh: 复杂系统与非线性动力学
+      detail:
+        en: Patterns in social and neural systems.
+        zh: 社会与神经系统中的复杂现象。
   location         : "Singapore"
   employer         : "National University of Singapore"
   uri              : # URL
@@ -276,7 +288,7 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
+      layout: story
       author_profile: true
       share: true
       comments: true

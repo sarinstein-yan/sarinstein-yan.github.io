@@ -1,0 +1,40 @@
+lab: fermi
+field: physics
+en:
+  topic: >-
+    Condensed matter
+  title: >-
+    When do two islands of electrons become one?
+  dek: >-
+    A tiny shift in energy can redraw the map inside a metal. The moment two regions touch can change what an experiment detects.
+  prompt: >-
+    Move the energy level through the saddle. Watch the gap between the two pockets.
+  lead: >-
+    Picture two hills with a low pass between them. Flood the valley and, at a particular water level, a single stretch of land splits into two islands. Something similar happens in a metal. The map here is drawn in momentum space, where each point describes a possible state of an electron.
+  subhead: >-
+    A map that remembers what sits inside what
+  result: >-
+    The boundary at the Fermi energy is called a Fermi surface. A change in its connectivity or number of holes is a Lifshitz transition. Counting the pieces can miss a crucial detail. Two shells can sit side by side, or one can enclose the other.
+  outlook: >-
+    We trace a network of loops and junctions through these shapes and keep a separate record for each boundary. Following those records through energy gives a Yamada sequence. In the paper, see how this shorthand works on band structures calculated for real materials, where a flat slice like this one misses much of the story.
+  start: >-
+    Start with Figure 4. Can you match the tubes in titanium diboride (TiB₂) to the lines in its graph?
+zh:
+  topic: >-
+    凝聚态物理
+  title: >-
+    金属内部，藏着怎样的地图？
+  dek: >-
+    能量稍微变一点，两座孤岛就可能连成一片。电子世界的这一瞬间，会在金属的物性里留下痕迹。
+  prompt: >-
+    拖动能量滑块，看看两个口袋之间的缝隙何时合上。
+  lead: >-
+    想象两座山峰，中间有一道低矮的山口。水面升过山口，原本相连的陆地就分成两座岛。金属里也有类似的地形。这里的地图画在动量空间里，每个点代表电子的一种可能状态。
+  subhead: >-
+    谁包住了谁，地图也得记得
+  result: >-
+    在费米能量处，这张地图上的边界叫作费米面。当它的连通方式或孔洞数发生变化，就出现了利夫希茨转变。只数一数有几块，有时会看漏关键细节。两个球壳可以并排放，也可以一层套着一层。
+  outlook: >-
+    我们用带有环和分叉的空间图勾勒这些形状，给每一层边界单独做记录。再按能量把记录串起来，就得到一条山田序列。论文把这套方法用在真实材料的能带计算上，展示了二维切片背后更丰富的三维结构。
+  start: >-
+    从图 4 开始，试着把二硼化钛（TiB₂）的管状费米面与下方的图骨架一一对应。

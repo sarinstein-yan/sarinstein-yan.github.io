@@ -1,14 +1,10 @@
 ---
-layout: archive
+layout: vita
 lang: zh
 title: "简历"
 permalink: /zh/cv/
 translation_url: /cv/
-author_profile: true
 ---
-
-<p style="text-align:center"><a class="btn btn--primary" href="{{ '/files/CV_latest_zh.pdf' | relative_url }}" target="_blank">下载中文简历（PDF）</a></p>
-
 ## 教育经历
 
 - **新加坡国立大学** · 2023–至今
@@ -23,7 +19,7 @@ author_profile: true
 
 ## 学术论文
 
-{% include publication-list.html %}
+{% include publication-list.html compact=true %}
 
 ## 工作与教学经历
 

@@ -1,0 +1,40 @@
+lab: cone
+field: ai
+en:
+  topic: >-
+    Language models
+  title: >-
+    How much of a prompt needs a second look?
+  dek: >-
+    A language model can finish reading sooner if it knows exactly which pieces of its work the next word will need.
+  prompt: >-
+    Widen the attention window. Trace the work needed for the last answer and for the memory used in later steps.
+  lead: >-
+    Before a chatbot writes a single word, it processes your entire message. Some models give each position a narrow window onto its neighbors. Stack enough layers and a word far away can still influence the answer through a chain of intermediate steps.
+  subhead: >-
+    Follow the dependencies backward
+  result: >-
+    Start with the last prediction and work down through the layers. There is a catch. Even if a calculation is unnecessary for that one prediction, the model may read its stored result when it writes the next few words. Cache Complete Cone Prefill keeps both kinds of work.
+  outlook: >-
+    For the local decoders we study, the schedule preserves the requested predictions and the future cache in exact arithmetic. On an A100 GPU, the method reduced prefill time for Mistral-7B by up to 10.6% against an optimized FlashAttention-2 baseline. Counting positions alone cannot predict that speedup.
+  start: >-
+    In the opening diagram, trace the cone from its narrow tip down through the nine layers.
+zh:
+  topic: >-
+    语言模型
+  title: >-
+    读一条长消息，哪些计算可以省？
+  dek: >-
+    语言模型在写下第一个字之前，要先处理你发来的消息。如果提前知道哪些计算以后还用得上，它就能更快地开口。
+  prompt: >-
+    拉宽注意力窗口，沿着各层回溯，看看最后一个预测和后续要用的记忆依赖哪些位置。
+  lead: >-
+    有些模型只能从每个位置看到附近的一小段文字。但只要层数够多，远处的词依然能通过一连串中间步骤影响答案。
+  subhead: >-
+    从最后一步往回找
+  result: >-
+    先从最后一次预测出发，逐层追踪它需要的计算。这里有个容易忽略的细节。某次计算对眼下的预测没有用，后面再写几个字时，模型却可能要读它存下的结果。Cache Complete Cone Prefill 把这两类工作都留了下来。
+  outlook: >-
+    对论文研究的局部注意力解码器，在精确算术下，这种调度能同时保留所需预测和后续缓存。在 A100 显卡上，相比经过优化的 FlashAttention-2 基线，Mistral-7B 的预填充耗时最多缩短了 10.6%。仅凭格子数无法推断实际加速比。
+  start: >-
+    从开头的示意图入手，沿着锥形顶端往回追溯，看看依赖范围如何穿过九层网络。

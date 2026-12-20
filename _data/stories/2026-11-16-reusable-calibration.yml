@@ -1,0 +1,40 @@
+lab: calibrate
+field: quantum
+en:
+  topic: >-
+    Quantum learning
+  title: >-
+    What if a learning machine loses its sense of slope?
+  dek: >-
+    When quantum hardware flattens a training signal, even a steep hill can look level. A reference circuit can help bring the slope back.
+  prompt: >-
+    Move along the curve, then adjust the calibration. Watch the estimated slope at your position.
+  lead: >-
+    To learn, a model needs to know whether a small change makes it do better or worse. A noisy quantum circuit can squeeze that difference until the useful direction becomes difficult to see. Measuring a known reference can tell us how strongly the hardware compresses the signal.
+  subhead: >-
+    Calibrate once, train many times
+  result: >-
+    We use a reference circuit with the same gate layout as the one being trained. It lets us build a correction for measured features and reuse it through many training steps. If the response changes too much between the reference and the real circuit, the correction loses accuracy.
+  outlook: >-
+    The paper separates those sources of error and tests learning in simulation and on IBM hardware. Its larger modular example uses 25 independent four-qubit channels. That structure is central to understanding how calibration was reused.
+  start: >-
+    Trace the two circuits in Figure 1. Which part has to run again at every training step?
+zh:
+  topic: >-
+    量子学习
+  title: >-
+    机器学着学着，感觉不到坡度了？
+  dek: >-
+    当量子硬件把学习信号压扁，陡坡也会看起来像平地。借一条参考线路，可以找回一部分坡度。
+  prompt: >-
+    沿曲线移动，再调节校准强度，观察所在位置的估计斜率。
+  lead: >-
+    模型要学习，就得知道轻轻调一下参数，结果是变好还是变坏。量子线路里的噪声会压缩这点差异，让有用的方向难以辨认。先测一个已知的参照物，就能估计硬件把信号压缩了多少。
+  subhead: >-
+    校准一次，训练多次
+  result: >-
+    我们用一条量子门布局相同的参考线路，估计怎样校正测到的特征。接下来的许多步训练都可以复用这份校准。如果参考线路和实际线路对噪声的响应相差太大，校正就会失准。
+  outlook: >-
+    论文区分了几种误差来源，并在模拟和 IBM 硬件上检验学习过程。规模较大的模块化例子用了 25 个相互独立的四量子比特通道。理解这个结构，才能看清校准如何被重复利用。
+  start: >-
+    沿着图 1 的两条线路走一遍。训练每前进一步，哪一部分需要重新运行？

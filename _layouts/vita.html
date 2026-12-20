@@ -1,0 +1,9 @@
+---
+layout: folio
+---
+{% include lang.html %}
+<div class="page-heading">
+  <h1>{% if zh %}个人简历{% else %}Curriculum vitae{% endif %}</h1>
+  <a class="solid" href="/files/CV_latest{% if zh %}_zh{% endif %}.pdf" download>{% if zh %}下载中文简历{% else %}Download CV{% endif %} · PDF</a>
+</div>
+<div class="resume">{{ content }}</div>

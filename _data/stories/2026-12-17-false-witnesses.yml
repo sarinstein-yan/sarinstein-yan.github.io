@@ -1,0 +1,40 @@
+lab: witness
+field: ai
+en:
+  topic: >-
+    Machine learning
+  title: >-
+    How can a true fact fool an AI?
+  dek: >-
+    Give a model a bad hint. Then add a perfectly true fact about somebody else. Why does the hint suddenly sound more convincing?
+  prompt: >-
+    Give Ben a different locker key. Keep an eye on both lunch boxes and the misleading hint.
+  lead: >-
+    Ada has a blue key. The blue locker holds a pear. A helpful-sounding note says Ada has a red key instead. Now suppose Ben really does have a red key. His key says nothing about Ada, yet it gives the wrong hint a foothold.
+  subhead: >-
+    The right answer stays put
+  result: >-
+    We built a two-step lookup task where we could change the evidence for a misleading hint while keeping every correct answer fixed. In the controlled experiments with small two-layer transformers, adding the irrelevant match raised the share of predictions following the bad hint from 27.4% to 54.8%.
+  outlook: >-
+    By swapping internal signals between runs, we could trace how attention picked out the wrong entity and carried its answer forward. The paper asks a further question. As a model learns to solve a problem, when does it learn to ignore a bad hint?
+  start: >-
+    Compare the two inputs in Figure 1. Find the one fact that changes while every correct answer stays fixed.
+zh:
+  topic: >-
+    机器学习
+  title: >-
+    一句真话，如何骗过 AI？
+  dek: >-
+    先给模型一条错误提示，再补充一条关于别人的真消息。为什么错误提示突然更可信了？
+  prompt: >-
+    给小林换一把钥匙，看看两人的午餐和那条误导性提示有没有变。
+  lead: >-
+    小安的钥匙是蓝色的，蓝柜里放着梨。有张便条却说，小安拿的是红钥匙。现在你发现，小林恰好有一把红钥匙。这条真消息与小安无关，却给便条上的错误提示找了个貌似可信的证人。
+  subhead: >-
+    答案没变，判断却变了
+  result: >-
+    我们设计了一个需要查两次表才能回答的问题。实验中，可以只改动支持错误提示的那条旁证，同时保持每个人的正确答案不变。在受控的两层 Transformer 实验里，加上这条无关的真消息后，跟随错误提示的预测比例从 27.4% 升到了 54.8%。
+  outlook: >-
+    把两次运行中的内部信号调换一下，我们就能追踪注意力如何选错对象，又如何把那个人的答案带到下一步。论文还追问了一件事。模型学会解题之后，还要过多久才学会忽略误导？
+  start: >-
+    对照图 1 的两组输入，找找哪一条事实变了，却没有改变任何正确答案。

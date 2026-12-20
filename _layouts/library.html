@@ -1,0 +1,20 @@
+---
+layout: folio
+---
+{% include lang.html %}
+<div class="page-heading">
+  <h1>{{ page.title }}<sup id="result-count" aria-live="polite">{{ site.publications.size }}</sup></h1>
+  <a href="{{ site.author.googlescholar }}">Google Scholar</a>
+</div>
+<div class="toolbar">
+  <div class="filters" role="group" aria-label="{% if zh %}研究方向{% else %}Topic{% endif %}">
+    <button type="button" data-filter="" aria-pressed="true">{% if zh %}全部{% else %}All{% endif %}</button>
+    <button type="button" data-filter="physics" aria-pressed="false">{% if zh %}物理{% else %}Physics{% endif %}</button>
+    <button type="button" data-filter="quantum" aria-pressed="false">{% if zh %}量子信息{% else %}Quantum{% endif %}</button>
+    <button type="button" data-filter="ai" aria-pressed="false">{% if zh %}人工智能{% else %}AI{% endif %}</button>
+    <button type="button" data-filter="math" aria-pressed="false">{% if zh %}数学与算法{% else %}Algorithms{% endif %}</button>
+  </div>
+  <label class="search">{% include glyph.html name="search" %}<input type="search" id="find" aria-label="{% if zh %}查找论文{% else %}Find papers{% endif %}" placeholder="{% if zh %}标题、作者、刊物…{% else %}Title, author, venue…{% endif %}"></label>
+</div>
+<div id="empty" hidden>{% if zh %}没有匹配的论文。{% else %}No matching papers. {% endif %}<button type="button" id="clear">{% if zh %}清空筛选{% else %}Clear filters{% endif %}</button></div>
+{% include publication-list.html %}

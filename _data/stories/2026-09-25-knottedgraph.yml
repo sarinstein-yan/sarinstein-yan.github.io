@@ -1,0 +1,40 @@
+lab: knot
+field: math
+en:
+  topic: >-
+    Computational topology
+  title: >-
+    How much work hides in a crossing?
+  dek: >-
+    The shadow of a tangled wire can hide a daunting calculation. The trick is to notice when two different paths leave exactly the same job unfinished.
+  prompt: >-
+    Add crossings to a diagram. Compare the number of possible choices with the number of distinct running totals.
+  lead: >-
+    A photograph of tangled wire needs one extra detail at each crossing. Which strand is on top? When the wire also branches at real junctions, both the wiring and its position in space matter.
+  subhead: >-
+    Save the unfinished work
+  result: >-
+    One way to fingerprint a knotted graph replaces each crossing with three local alternatives. Expanding all possibilities makes the calculation balloon. KnottedGraph merges partial calculations that leave the same unresolved connections, carrying their weights forward together.
+  outlook: >-
+    The counter here merges equal sums as a small analogy. The actual algorithm has to compare connectivity and choose a good processing order. In the paper, follow the path from coordinates to a diagram and then to checks against known invariants on graphs with up to 500 crossings.
+  start: >-
+    Start at Figure 1 with a molecular backbone. Follow the conversion until you can read it as a knotted graph.
+zh:
+  topic: >-
+    计算拓扑
+  title: >-
+    一处交叉，藏着多少计算？
+  dek: >-
+    一团乱线的影子里，可能藏着惊人的计算量。节省力气的关键，是看出哪些不同走法留下了同一道未完成的题。
+  prompt: >-
+    增加交叉数，对比所有选择的组合数和不同的部分和有多少。
+  lead: >-
+    给一团缠绕的电线拍张照，每个交叉处都还要标清一件事。哪根线在上面？如果电线本身还能分叉，就得同时记住接线方式和它在空间里的走向。
+  subhead: >-
+    把相同的后半道题合起来
+  result: >-
+    给带结图计算一种拓扑指纹时，每处交叉都要考虑三种局部替换。把所有可能都展开，计算量很快就会膨胀。KnottedGraph 把剩余连接关系相同的中间计算合并起来，带着汇总后的权重继续往下算。
+  outlook: >-
+    这里用合并相同的和来打比方。实际算法需要比较连接关系，还要挑选合适的处理顺序。原文从空间坐标一直讲到投影图，并用交叉数多达 500 的图的已知拓扑不变量检验算法。
+  start: >-
+    从图 1 的分子骨架开始，顺着转换步骤，看看它如何变成一个带结图。

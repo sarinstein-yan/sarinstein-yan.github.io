@@ -1,0 +1,36 @@
+lab: dipole
+field: quantum
+en:
+  topic: >-
+    Quantum dynamics
+  title: >-
+    Can a head start become a handicap?
+  dek: >-
+    In a tightly constrained quantum chain, a state with further to travel can approach equilibrium first.
+  prompt: >-
+    Give the more mobile group a growth advantage. Watch how its share changes as the two states relax.
+  lead: >-
+    Conservation laws can separate the possible arrangements of a quantum chain into groups that cannot reach one another. Inside some groups there is room to move, while others allow very few changes.
+  subhead: >-
+    When the mobile groups gain weight
+  result: >-
+    In the dipole-conserving chains we studied, a non-Hermitian term can give larger, more mobile groups greater relative weight. As their share grows, a state that began further from symmetry can restore it faster. Physicists call this reversal a quantum Mpemba effect.
+  outlook: >-
+    To tell the two effects apart, we track how much the state of part of the chain changes when its symmetry is restored. This measure, called entanglement asymmetry, helps distinguish slow spreading under a conservation law from the extra directed motion.
+zh:
+  topic: >-
+    量子动力学
+  title: >-
+    离终点近，反倒成了劣势？
+  dek: >-
+    在受到严格约束的量子链里，离平衡更远的状态，有时反而先到。
+  prompt: >-
+    给活动空间较大的那一组增加一点增益，看看它的占比和两条弛豫曲线怎样变化。
+  lead: >-
+    守恒规律可以把一条量子链的各种可能排列分隔成互不相通的组。有的组内部很宽敞，允许许多变化，有的组则几乎动弹不得。
+  subhead: >-
+    当更能动的那一组占了上风
+  result: >-
+    在我们研究的偶极矩守恒链中，非厄米项可以让更大、更有活动空间的组获得更高的相对权重。随着这些组的占比增加，起初偏离对称性更远的状态，可能更快恢复对称性。这种反超叫作量子姆潘巴效应。
+  outlook: >-
+    实际模型比两组赛跑丰富得多。研究追踪了纠缠不对称性，区分了受守恒律限制的缓慢扩散和额外引入的定向运动。想了解这篇稿件的更多细节，可以联系作者。

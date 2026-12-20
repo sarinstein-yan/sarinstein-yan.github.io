@@ -1,0 +1,40 @@
+lab: cycle
+field: math
+en:
+  topic: >-
+    Ranking
+  title: >-
+    How do you rank a circle of winners?
+  dek: >-
+    Tea beats coffee, coffee beats juice, and juice beats tea. A drawing can tell us which way to break the cycle.
+  prompt: >-
+    Choose which drink comes first, then reverse the other two. Find the largest signed area.
+  lead: >-
+    A set of head-to-head votes can loop back on itself. Any single list has to disappoint at least one pair of voters. If one victory was a landslide and another barely a win, treating them equally throws useful evidence away.
+  subhead: >-
+    Draw the votes, then close the gap
+  result: >-
+    For a special family of comparisons, the log odds of a win are determined by a pair of two-dimensional vectors. Lay the vectors end to end in the order of a proposed ranking. Draw a final edge back to the start. The signed area of this polygon now tells us how well the ranking fits the votes.
+  outlook: >-
+    With rank-two log odds, sorting the edges by angle and cutting after the closing edge gives an exact best order. The paper also shows when small changes to the odds leave that winner intact. General rankings need not have this geometry.
+  start: >-
+    In Figure 1, follow the extra side that closes the polygon. It tells you where to cut the circular order into a list.
+zh:
+  topic: >-
+    排序算法
+  title: >-
+    一圈赢家，谁该排第一？
+  dek: >-
+    茶胜咖啡，咖啡胜果汁，果汁又胜茶。画个图，居然能帮我们决定从哪里打破这个循环。
+  prompt: >-
+    选出第一名，再交换后两名。试着找到有向面积最大的排列。
+  lead: >-
+    把两两投票的结果放在一起，可能走一圈又回到起点。任何总排名都得违背至少一次投票。可一次压倒性的胜利和一次险胜，显然传递了不同的信息。
+  subhead: >-
+    把选票画出来，再把缺口封上
+  result: >-
+    有一类比较很特别，胜率的对数比可以用两个平面向量的行列式表示。按候选排名把向量首尾相接，再补一条边回到原点。这个多边形的有向面积，就能告诉我们排名与选票有多吻合。
+  outlook: >-
+    当对数胜算矩阵的秩为二时，按角度给这些边排序，再从闭合边之后切开，就能得到精确的最优顺序。原文还讨论了胜率发生多大变化才会动摇冠军。一般的排序问题未必具备这种几何结构。
+  start: >-
+    在图 1 找到用来闭合多边形的那条边。由它就能看出在哪里把循环顺序切成列表。

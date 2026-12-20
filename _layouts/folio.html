@@ -1,0 +1,40 @@
+{% include lang.html %}
+{% assign slug = page.permalink | split: '/' | last %}
+{% assign story = site.data.stories[slug][lang] %}
+<!doctype html>
+<html lang="{% if zh %}zh-Hans{% else %}en{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.layout != 'home' %}{{ story.title | default: page.title | escape }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ story.dek | default: site.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if page.translation_url %}<link rel="alternate" hreflang="{% if zh %}en{% else %}zh{% endif %}" href="{{ page.translation_url | absolute_url }}">{% endif %}
+<link rel="icon" href="/assets/folio/knot.svg">
+<link rel="preload" href="/assets/folio/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { if(localStorage.getItem('folio-theme')==='dark')document.documentElement.dataset.theme='dark' } catch(e){}</script>
+<link rel="stylesheet" href="/assets/folio/design.css">
+<script defer src="/assets/folio/site.js"></script>
+</head>
+<body class="{{ page.layout }}">
+<a href="#main" class="skip">{% if zh %}跳至正文{% else %}Skip to content{% endif %}</a>
+<header class="wrap mast">
+  <a href="{{ home }}" class="wordmark"><img src="/assets/folio/knot.svg" alt="" width="38" height="38">Sarinstein</a>
+  <nav aria-label="{% if zh %}主导航{% else %}Main{% endif %}">
+    <a class="about-link" href="{{ home }}#about">{% if zh %}关于我{% else %}About{% endif %}</a>
+    <a href="{{ home }}publications/" {% if page.layout == 'library' or page.layout == 'story' %}class="current"{% endif %}>{% if zh %}论文{% else %}Publications{% endif %}</a>
+    <a href="{{ home }}cv/" {% if page.layout == 'vita' %}class="current"{% endif %}>{% if zh %}简历{% else %}CV{% endif %}</a>
+  </nav>
+  <div class="utilities">
+    <a class="language" href="{{ page.translation_url | default: '/zh/' }}">{% include glyph.html name="globe" %}{% if zh %}EN{% else %}中文{% endif %}</a>
+    <button type="button" id="theme" aria-label="{% if zh %}深色模式{% else %}Dark mode{% endif %}" aria-pressed="false">{% include glyph.html name="theme" %}</button>
+  </div>
+</header>
+<main id="main" class="wrap">{{ content }}</main>
+<footer class="wrap foot">
+  <span>© {{ site.time | date: '%Y' }} {% if zh %}颜显权{% else %}Xianquan Yan{% endif %}</span>
+  <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+  <a href="#main">{% if zh %}回到顶部{% else %}Back to top{% endif %}</a>
+</footer>
+</body>
+</html>
