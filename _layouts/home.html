@@ -52,9 +52,19 @@ layout: folio
   {% for pick in site.data.selected %}
     {% assign key = pick.slug %}
     {% assign entry = site.data.stories[key] %}
+    {% assign permalink = '/publication/' | append: key %}
+    {% assign paper = site.publications | where: "permalink", permalink | first %}
+    {% assign venue = paper.venue %}
+    {% if paper.category == 'preprints' and venue contains 'arXiv' %}
+      {% assign year = paper.date | date: "%Y" %}
+      {% assign venue = 'arXiv ' | append: year %}
+    {% endif %}
     <a class="feature" href="{{ home }}publication/{{ key }}{% if zh %}/{% endif %}">
       {% include selected-figure.html %}
-      <div class="tag">{{ pick.topic[lang] | escape }}</div>
+      <div class="feature-meta">
+        <span class="tag">{{ pick.topic[lang] | escape }}</span>
+        {% if venue %}<span class="feature-venue" lang="en">{{ venue | escape }}</span>{% endif %}
+      </div>
       <h3 lang="en">{{ pick.name }}</h3>
       <p>{{ pick.teaser[lang] | escape }}</p>
     </a>
