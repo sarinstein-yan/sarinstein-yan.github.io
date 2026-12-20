@@ -28,13 +28,21 @@
     const h=random()**2*2.25
     return [x+h*(random()-.5)*2,y+h*(random()-.5)*2,z+h*(random()-.5),random()**3*1.45+.29]
   })
+  // Read the two filament palettes only at startup and on theme changes.
+  let primary, secondary, background
+  function readPalette(){
+    const style=getComputedStyle(canvas)
+    primary=style.getPropertyValue('--knot-primary').trim().split(/\s+/)
+    secondary=style.getPropertyValue('--knot-secondary').trim().split(/\s+/)
+    background=style.getPropertyValue('--bg').trim()
+  }
+  readPalette()
   function draw(){
     const w=canvas.width,h=canvas.height
     const scale=Math.min(w/8.65,h/7.2)
     ctx.setTransform(1,0,0,1,0,0)
     ctx.clearRect(0,0,w,h)
     ctx.translate(w*.50,h*.50)
-    const dark=document.documentElement.dataset.theme==='dark'
     const b=yaw+.13*sin(tick),a=pitch+.11*sin(.78*tick),c=-.29+.06*sin(1.21*tick)
     const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b),cc=cos(c),sc=sin(c)
     function project([x,y,z]){
@@ -60,12 +68,11 @@
       const q=sin((j+5)/n*2*PI+.75+thread.tint*1.65)
       const hot=q>-.14
       const k=thread.tint
-      ctx.strokeStyle=hot ? (k>.77?'#ff7842':k>.43?'#ec4216':k>.22?'#ce2814':'#9b241a') :
-        dark?(k>.3?'#e9e4d9':'#a3c0ce'):(k>.76?'#56616d':k>.25?'#152131':'#080e15')
+      ctx.strokeStyle=hot ? primary[k>.77?0:k>.43?1:k>.22?2:3] : secondary[k>.76?0:k>.25?1:2]
       if (i<129 && i%9===0) {
         const col=ctx.strokeStyle
         ctx.globalAlpha=.70
-        ctx.strokeStyle=dark?'#14191c':'#faf9f6'
+        ctx.strokeStyle=background
         ctx.lineWidth=6.5*unit
         ctx.beginPath();ctx.moveTo(p[j][0],p[j][1])
         for(let m=j+1;m<=j+10;m++)ctx.lineTo(p[m][0],p[m][1])
@@ -80,7 +87,7 @@
     }
     for(const point of dust){
       const [x,y,z] = project(point)
-      ctx.fillStyle=point[0]>.2?'#f45023':dark?'#f0efff':'#253140'
+      ctx.fillStyle=point[0]>.2?primary[1]:secondary[0]
       ctx.globalAlpha=Math.min(.82,.3+.08*z+.18*point[3])
       ctx.beginPath();ctx.arc(x,y,point[3]*unit,0,PI*2);ctx.fill()
     }
@@ -105,7 +112,7 @@
   spin.onclick=()=>{running=!running;update()}
   motion.onchange=()=>{running=!motion.matches;update()}
   document.addEventListener('visibilitychange', update)
-  document.addEventListener('themechange',draw)
+  document.addEventListener('themechange',()=>{readPalette();draw()})
   canvas.onpointerdown=e=>{
     canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]
   }

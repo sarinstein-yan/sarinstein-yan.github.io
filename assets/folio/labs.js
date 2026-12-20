@@ -149,14 +149,14 @@ document.querySelectorAll('[data-lab]').forEach(lab => {
       const key=choice([t('Green key','绿钥匙'),t('Red key','红钥匙')])
       const ada=t('Ada','小安'),ben=t('Ben','小林')
       return ()=>{
-        const yes=key(),c=yes?red:'#428b63'
+        const yes=key(),c=yes?red:'var(--green)'
         let s=rect(65,23,470,55,paper,27)+text(300,58,t('Hint: Ada has the red key','提示说小安拿了红钥匙'),ink,22)
         s+=seq(2,i=>{
           const y=151+i*116,color=i?c:blue
           const x=241
-          return edge(107,y,470,y,muted,2,1,'6 6')+dot(95,y,40,paper,ink)+text(95,y+7,i?ben:ada)+rect(214,y-36,177,72,color,11)+dot(x,y,10,'none','#fff',4)+edge(x+10,y,x+34,y,'#fff',4)+edge(x+29,y,x+29,y+9,'#fff',4)+text(332,y+7,i?(yes?t('Red','红色'):t('Green','绿色')):t('Blue','蓝色'),'#fff')+rect(446,y-34,110,68,paper,10)+text(501,y+7,i?t('Apple','苹果'):t('Pear','梨'))
+          return edge(107,y,470,y,muted,2,1,'6 6')+dot(95,y,40,paper,ink)+text(95,y+7,i?ben:ada)+rect(214,y-36,177,72,color,11)+dot(x,y,10,'none',paper,4)+edge(x+10,y,x+34,y,paper,4)+edge(x+29,y,x+29,y+9,paper,4)+text(332,y+7,i?(yes?t('Red','红色'):t('Green','绿色')):t('Blue','蓝色'),paper)+rect(446,y-34,110,68,paper,10)+text(501,y+7,i?t('Apple','苹果'):t('Pear','梨'))
         })
-        if(yes)s+=path('M455 50C585 50 440 225 377 229',red,3,'none',1,'5 7')
+        if(yes)s+=path('M455 50C550 50 418 86 418 130S430 208 383 232',red,3,'none',1,'5 7')
         show(s,yes?t('Ben now backs up the color in the bad hint. Ada still gets a pear, and Ben still gets an apple.','小林的钥匙和便条写的颜色相同，便条却说错了人。小安依然拿到梨，小林依然拿到苹果。'):t('Neither key matches the hint. Both the green and red lockers hold an apple, so switching Ben’s key will preserve both lunches.','两把钥匙都与提示不符。绿柜和红柜都装着苹果，给小林换钥匙不会改变任何人的午餐。'),t('A two-step lookup puzzle. The diagram shows the facts given to a model, without predicting a model’s answer.','这是一个需要查两次表的例子。图中只展示题设信息，模型实际如何回答请看下文。'))
       }
     },

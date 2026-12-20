@@ -55,7 +55,9 @@ layout: folio
     {% assign permalink = '/publication/' | append: key %}
     {% assign paper = site.publications | where: "permalink", permalink | first %}
     {% assign venue = paper.venue %}
-    {% if paper.category == 'preprints' and venue contains 'arXiv' %}
+    {% if paper.review_venue %}
+      {% if zh %}{% assign venue = '在审' %}{% else %}{% assign venue = 'Under review' %}{% endif %}
+    {% elsif paper.category == 'preprints' and venue contains 'arXiv' %}
       {% assign year = paper.date | date: "%Y" %}
       {% assign venue = 'arXiv ' | append: year %}
     {% endif %}
@@ -63,7 +65,7 @@ layout: folio
       {% include selected-figure.html %}
       <div class="feature-meta">
         <span class="tag">{{ pick.topic[lang] | escape }}</span>
-        {% if venue %}<span class="feature-venue" lang="en">{{ venue | escape }}</span>{% endif %}
+        {% if venue %}<span class="feature-venue"{% unless paper.review_venue %} lang="en"{% endunless %}>{{ venue | escape }}</span>{% endif %}
       </div>
       <h3 lang="en">{{ pick.name }}</h3>
       <p>{{ pick.teaser[lang] | escape }}</p>
