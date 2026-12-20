@@ -2,7 +2,8 @@
 layout: folio
 ---
 {% include lang.html %}
-<section class="hero">
+<section class="flight-zone">
+<div class="wrap hero">
   <div class="intro">
     <div class="eyebrow">{% if zh %}物理学与计算机科学{% else %}Physics &amp; Computer Science{% endif %}</div>
     <h1>{% if zh %}颜显权{% else %}Xianquan <i>Yan</i>{% endif %}<span>.</span></h1>
@@ -21,13 +22,21 @@ layout: folio
       </nav>
     </div>
   </div>
-  <figure class="sculpture">
-    <canvas id="sculpt" tabindex="0" role="img" aria-label="{% if zh %}三叶结。拖动或使用方向键旋转{% else %}Trefoil knot. Drag or use arrow keys to rotate{% endif %}"></canvas>
-    <figcaption><button id="spin" aria-label="{% if zh %}自动旋转{% else %}Auto-rotate{% endif %}" aria-pressed="false">{% include glyph.html name="play" %}{% include glyph.html name="pause" %}</button>
-    <span>{% if zh %}三叶结{% else %}Trefoil knot{% endif %}</span><span class="drag">{% include glyph.html name="drag" %}{% if zh %}拖动旋转{% else %}Drag to rotate{% endif %}</span></figcaption>
+  <figure class="flyby">
+    <button type="button" id="launch" disabled aria-describedby="flight-help" aria-label="{% if zh %}引力飞越，发射探测器{% else %}Gravity flyby. Launch probe{% endif %}">
+      <img src="/assets/folio/planet.webp" width="768" height="768" alt="" draggable="false" fetchpriority="high">
+      <canvas width="832" height="600" aria-hidden="true"></canvas>
+    </button>
+    <span hidden id="flight-help">{% if zh %}让探测器绕过星球，穿过金环。上下方向键调整角度，左右方向键调整速度，空格键发射，Esc 键重置。{% else %}Fly around the planet and through the gold ring. Up and down adjust the angle. Left and right change speed. Press Space to launch or Escape to reset.{% endif %}</span>
+    <figcaption hidden>
+      <span role="status" aria-atomic="true"></span>
+      {%- if zh %}{% assign reset = '重新开始' %}{% else %}{% assign reset = 'Restart game' %}{% endif %}
+      <button type="button" id="restart" aria-label="{{ reset }}" title="{{ reset }}"><img src="/assets/folio/rotate.svg" width="22" height="22" alt=""></button>
+    </figcaption>
   </figure>
+</div>
 </section>
-<section class="bio" id="about">
+<section class="wrap bio" id="about">
   <img src="/images/{{ site.author.avatar }}" width="180" height="180" loading="lazy" alt="{{ site.author.name }}">
   <div class="about-copy"><h2>{% if zh %}关于我{% else %}About me{% endif %}</h2>
   {% if zh %}<p>我是颜显权（Xianquan Yan），也可以叫我 Sarinstein。这个名字来自萨特（<u>Sar</u>tre）和爱因斯坦（Ei<u>nstein</u>）。我的导师是 <a href="https://www.physics.nus.edu.sg/faculty/lee-ching-hua/">Ching Hua Lee</a>（物理系）和 <a href="https://ml.comp.nus.edu.sg/kawaguchi">Kenji Kawaguchi</a>（计算机科学系）。我也与 <a href="https://www.physics.nus.edu.sg/faculty/loh-duane/">Duane Loh</a>（物理系和生物科学系）密切合作。</p>
@@ -43,7 +52,7 @@ layout: folio
     {% endfor %}
   </div>
 </section>
-<section class="featured" id="research">
+<section class="wrap featured" id="research">
   <div class="section-title">
     <h2>{% if zh %}精选论文{% else %}Selected publications{% endif %}</h2>
     <a href="{{ home }}publications/">{% if zh %}全部 {{ site.publications.size }} 篇论文{% else %}All {{ site.publications.size }} publications{% endif %}</a>
@@ -73,4 +82,4 @@ layout: folio
   {% endfor %}
   </div>
 </section>
-<script src="/assets/folio/sculpt.js" defer></script>
+<script type="module" src="/assets/folio/flyby.js"></script>

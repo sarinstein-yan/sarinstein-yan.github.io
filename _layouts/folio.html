@@ -30,7 +30,7 @@
     <button type="button" id="theme" aria-label="{% if zh %}深色模式{% else %}Dark mode{% endif %}" aria-pressed="false">{% include glyph.html name="theme" %}</button>
   </div>
 </header>
-<main id="main" class="wrap">{{ content }}</main>
+<main id="main"{% unless page.layout == 'home' %} class="wrap"{% endunless %}>{{ content }}</main>
 <footer class="wrap foot">
   <span>© {{ site.time | date: '%Y' }} {% if zh %}颜显权{% else %}Xianquan Yan{% endif %}</span>
   <span id="contact">{{ site.author.email | replace: '@', ' [at] ' }}</span>
