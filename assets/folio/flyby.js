@@ -2,6 +2,7 @@ import { width, height, gates, planet, clamp, trajectory, previewStep } from './
 import { createBelt } from './belt.js'
 
 const zone = document.querySelector('.flight-zone')
+const figure = zone.querySelector('.flyby')
 const launch = zone.querySelector('#launch')
 const restart = zone.querySelector('#restart')
 const canvas = launch.querySelector('canvas')
@@ -9,6 +10,8 @@ const ctx = canvas.getContext('2d')
 const paintBelt = createBelt(canvas)
 const status = zone.querySelector('[role=status]')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+// Aiming needs a hovering pointer. Touch screens only get the animated picture.
+const playable = matchMedia('(hover: hover) and (pointer: fine)')
 const zh = document.documentElement.lang.startsWith('zh')
 const t = (en, cn) => zh ? cn : en
 const prompts = {
@@ -24,7 +27,7 @@ const prompts = {
 }
 
 let level = 0, mode = 'idle', aim = { x: 0.65, y: 0.35 }
-let input = matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse'
+let input = 'mouse'
 let path, previous, colors, scale, pointer, pointSize
 let visible = false, frame = 0, elapsed = 0, lastTime = 0
 let beltTime = 0, nextBelt = 0, needsDraw = false
@@ -232,6 +235,14 @@ function reset() {
   draw()
 }
 
+function setPlayable() {
+  const game = playable.matches
+  figure.inert = launch.disabled = !game
+  status.closest('figcaption').hidden = !game
+  zone.classList.toggle('ready', visible && game)
+  reset()
+}
+
 function aimAt(x, y, hover = false) {
   const target = { x: clamp(x), y: clamp(y) }
   // Keep fine adjustments direct. A jump across a link or into the board
@@ -256,7 +267,7 @@ function aimPointer(e, hover) {
 }
 
 function launchable(e) {
-  return visible && !busy() && !e.target.closest('a, h1, p, .eyebrow, figcaption, button:not(#launch)')
+  return playable.matches && visible && !busy() && !e.target.closest('a, h1, p, .eyebrow, figcaption, button:not(#launch)')
 }
 
 zone.addEventListener('pointermove', e => {
@@ -307,7 +318,7 @@ launch.addEventListener('focus', () => {
 })
 restart.addEventListener('click', reset)
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && visible) {
+  if (e.key === 'Escape' && visible && playable.matches) {
     if (document.activeElement === launch) input = 'keys'
     reset()
   }
@@ -315,9 +326,10 @@ document.addEventListener('keydown', e => {
 document.addEventListener('themechange', readColors)
 document.addEventListener('visibilitychange', visibility)
 reduced.addEventListener('change', visibility)
+playable.addEventListener('change', setPlayable)
 new IntersectionObserver(([entry]) => {
   visible = entry.intersectionRatio >= 0.35
-  zone.classList.toggle('ready', visible)
+  zone.classList.toggle('ready', visible && playable.matches)
   visibility()
 }, { threshold: 0.35 }).observe(launch)
 new ResizeObserver(resize).observe(launch)
@@ -327,8 +339,6 @@ const globe = launch.querySelector('img')
 globe.style.left = planet.x / width * 100 + '%'
 globe.style.top = planet.y / height * 100 + '%'
 globe.style.width = 2 * planet.radius / (width * 0.94) * 100 + '%'
-launch.disabled = false
-status.closest('figcaption').hidden = false
 readColors()
 resize()
-tell(input)
+setPlayable()
